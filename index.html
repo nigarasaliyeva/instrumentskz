@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstrumentsKZ — Электроинструменты в Казахстане</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <img src="logo.png" alt="InstrumentsKZ" class="logo-img" />
+      </a>
+      <nav class="nav-links">
+        <a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+        <a href="#about" data-i18n="nav_about">О нас</a>
+        <a href="#brands" data-i18n="nav_brands">Бренды</a>
+        <a href="#advantages" data-i18n="nav_advantages">Преимущества</a>
+        <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <!-- Language switcher -->
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="https://www.instagram.com/instrumentskz" target="_blank" class="btn-outline">Instagram</a>
+        <a href="#contact" class="btn-primary" data-i18n="nav_buy">Купить сейчас</a>
+      </div>
+      <button class="burger" id="burger">&#9776;</button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#catalog" data-i18n="nav_catalog">Каталог</a>
+      <a href="#about" data-i18n="nav_about">О нас</a>
+      <a href="#brands" data-i18n="nav_brands">Бренды</a>
+      <a href="#advantages" data-i18n="nav_advantages">Преимущества</a>
+      <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      <div class="lang-switcher lang-switcher--mobile">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-sparkles"></div>
+    <div class="hero-sparkles hero-sparkles--2"></div>
+    <div class="hero-drill-wrap">
+      <img src="drill.png" alt="" class="hero-drill" id="heroDrill" />
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">🔧 <span data-i18n="hero_badge">Рынок Ялян · Алматы · N ряд, бутик 47</span></span>
+        <h1 class="hero-title">
+          <span data-i18n="hero_title1">Подбираем инструмент</span><br />
+          <span class="red" data-i18n="hero_title2">как для себя</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          №1 магазин электроинструментов в Казахстане. Проверенное качество, честные цены, надёжная гарантия. Более 1000 довольных клиентов — и это только начало. Доставка по Алматы и всей стране.
+        </p>
+        <div class="hero-btns">
+          <a href="#catalog" class="btn-primary btn-lg" data-i18n="hero_btn_catalog">Смотреть каталог</a>
+          <a href="#contact" class="btn-ghost btn-lg" data-i18n="hero_btn_contact">Связаться с нами</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>1000+</strong>
+            <span data-i18n="stat_clients">Довольных клиентов</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong data-i18n="stat_guarantee_title">Качество</strong>
+            <span data-i18n="stat_guarantee_sub">Проверенные бренды</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>Алматы</strong>
+            <span data-i18n="stat_address">Рынок Ялян, N ряд 47</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-form-wrap">
+        <div class="hero-form">
+          <h3 data-i18n="form_title">Получить консультацию</h3>
+          <p data-i18n="form_sub">Поможем подобрать нужный инструмент</p>
+          <form name="hero-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field2">
+            <input type="hidden" name="form-name" value="hero-contact" />
+            <p style="display:none"><input name="bot-field2" /></p>
+            <div class="form-row">
+              <input type="text" name="name" data-i18n-placeholder="form_name" placeholder="Ваше имя" required />
+            </div>
+            <div class="form-row">
+              <input type="tel" name="phone" data-i18n-placeholder="form_phone" placeholder="Номер телефона" required />
+            </div>
+            <div class="form-row">
+              <select name="category">
+                <option value="" data-i18n="form_category">Категория инструмента</option>
+                <option data-i18n="cat_drills">Дрели и перфораторы</option>
+                <option data-i18n="cat_screwdrivers">Шуруповёрты</option>
+                <option data-i18n="cat_grinders">Болгарки (УШМ)</option>
+                <option data-i18n="cat_saws">Пилы и лобзики</option>
+                <option data-i18n="cat_welding">Сварочное оборудование</option>
+                <option data-i18n="cat_other">Другое</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary btn-full" data-i18n="form_btn">Получить консультацию →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span data-i18n="scroll_hint">Листайте вниз</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- BRANDS TICKER -->
+  <section class="brands-ticker">
+    <div class="ticker-track">
+      <span>Nanwei</span><span class="dot">●</span>
+      <span>Kedr</span><span class="dot">●</span>
+      <span>Taskum</span><span class="dot">●</span>
+      <span>Karbon</span><span class="dot">●</span>
+      <span>Runnix</span><span class="dot">●</span>
+      <span data-i18n="ticker1">Подбираем как для себя</span><span class="dot">●</span>
+      <span data-i18n="ticker2">Честные цены</span><span class="dot">●</span>
+      <span data-i18n="ticker3">Доставка по Алматы</span><span class="dot">●</span>
+      <span>Nanwei</span><span class="dot">●</span>
+      <span>Kedr</span><span class="dot">●</span>
+      <span>Taskum</span><span class="dot">●</span>
+      <span>Karbon</span><span class="dot">●</span>
+      <span>Runnix</span><span class="dot">●</span>
+      <span data-i18n="ticker1">Подбираем как для себя</span><span class="dot">●</span>
+      <span data-i18n="ticker2">Честные цены</span><span class="dot">●</span>
+      <span data-i18n="ticker3">Доставка по Алматы</span><span class="dot">●</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-images">
+        <div class="about-img-main">
+          <img src="nanwei.jpg.jpeg" alt="Инструменты Nanwei" />
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-tag" data-i18n="about_tag">Мы</span>
+        <h2><span data-i18n="about_title1">Подбираем инструмент</span> <span class="red" data-i18n="about_title2">как для себя</span></h2>
+        <p data-i18n="about_p1">InstrumentsKZ — интернет-магазин, где вы можете выбрать и заказать товары по привлекательной цене с возможностью прийти и приобрести выбранный товар лично. Мы работаем ТОЛЬКО с проверенными компаниями и не сомневаемся в качестве предлагаемых товаров.</p>
+        <p data-i18n="about_p2">Мы закупаем товар напрямую без посредников, не арендуем дорогие торговые площади и сводим к минимуму затраты — всё это позволяет предлагать вам лучшие цены. Вам не нужно тратить время на поиск — нужный товар по умеренной цене уже у нас!</p>
+        <div class="about-features">
+          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f1">Прямые поставки без посредников</span></div>
+          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f2">Только проверенные компании</span></div>
+          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f3">Доставка по всему Казахстану</span></div>
+          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f4">Приём заказов 24/7</span></div>
+        </div>
+        <div class="about-delivery">
+          <div class="ad-item">🚚 <span>Доставка во все города Казахстана</span></div>
+          <div class="ad-item">📦 <span>Сроки доставки: 2–10 рабочих дней</span></div>
+          <div class="ad-item">🕐 <span>Приём заказов 24/7</span></div>
+        </div>
+        <a href="#contact" class="btn-primary" data-i18n="about_btn">Узнать больше →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="catalog" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="catalog_tag">Каталог</span>
+        <h2><span data-i18n="catalog_title1">Популярные</span> <span class="red" data-i18n="catalog_title2">категории</span></h2>
+        <p data-i18n="catalog_sub">Широкий выбор профессионального и бытового электроинструмента</p>
+      </div>
+      <div class="catalog-grid">
+        <div class="cat-card" data-category="drills" data-title="Дрели и перфораторы">
+          <div class="cat-img"><img src="нанвэй.WEBP" alt="" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_drills">Дрели, перфораторы и гайковерты</h3>
+            <p>Nanwei, Kedr, Taskum</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+        <div class="cat-card" data-category="screwdrivers" data-title="Шуруповёрты">
+          <div class="cat-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_screwdrivers">Шуруповёрты</h3>
+            <p>Karbon, Runnix, Taskum</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+        <div class="cat-card" data-category="grinders" data-title="Болгарки (УШМ)">
+          <div class="cat-img"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=500&q=80" alt="" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_grinders">Болгарки (УШМ)</h3>
+            <p>Nanwei, Karbon, Runnix</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+        <div class="cat-card" data-category="saws" data-title="Пилы и лобзики">
+          <div class="cat-img"><img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=500&q=80" alt="" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_saws">Пилы и лобзики</h3>
+            <p>Kedr, Taskum, Runnix</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+        <div class="cat-card" data-category="welding" data-title="Сварочное оборудование">
+          <div class="cat-img"><img src="https://images.unsplash.com/photo-1607400201515-c2c41c07d307?w=500&q=80" alt="" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_welding">Сварочное оборудование</h3>
+            <p>Nanwei, Kedr, Karbon</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+        <div class="cat-card" data-category="sets" data-title="Наборы и комплекты">
+          <div class="cat-img"><img src="набор 5.PNG" alt="Наборы инструментов" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3>Наборы и комплекты</h3>
+            <p>Профессиональные наборы инструментов</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+        <div class="cat-card" data-category="accessories" data-title="Оснастка и аксессуары">
+          <div class="cat-img"><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&q=80" alt="" /><div class="cat-overlay"></div></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_accessories">Оснастка и аксессуары</h3>
+            <p data-i18n="cat_accessories_sub">Свёрла, диски, биты и многое другое</p>
+            <span class="cat-btn" data-i18n="cat_view">Смотреть →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="advantages" id="advantages">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag-light" data-i18n="adv_tag">Почему мы</span>
+        <h2><span data-i18n="adv_title">Преимущества</span> <span class="red">InstrumentsKZ</span></h2>
+        <p data-i18n="adv_sub">Мы заботимся о каждом клиенте и гарантируем качество</p>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-card">
+          <div class="adv-icon">🤝</div>
+          <h4 data-i18n="adv1_title">Подбираем как для себя</h4>
+          <p data-i18n="adv1_text">Не продаём ради продажи. Честно советуем то, что реально подойдёт под ваши задачи и бюджет.</p>
+        </div>
+        <div class="adv-card adv-card--featured">
+          <div class="adv-icon">💰</div>
+          <h4 data-i18n="adv2_title">Честные цены</h4>
+          <p data-i18n="adv2_text">Никаких наценок и скрытых платежей. Цена — это цена. Мы работаем честно, потому что дорожим репутацией.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon">🚚</div>
+          <h4 data-i18n="adv3_title">Доставка по Алматы и КЗ</h4>
+          <p data-i18n="adv3_text">Привезём прямо до двери по Алматы. Отправляем по всему Казахстану — быстро и надёжно.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon">🏆</div>
+          <h4 data-i18n="adv4_title">1000+ клиентов</h4>
+          <p data-i18n="adv4_text">Более тысячи довольных покупателей — лучшее подтверждение нашего качества и честности.</p>
+        </div>
+        <div class="adv-card adv-card--featured">
+          <div class="adv-icon">📍</div>
+          <h4 data-i18n="adv5_title">Живой магазин в Алматы</h4>
+          <p data-i18n="adv5_text">Приходите лично на рынок Ялян, N ряд, бутик 47 — пощупайте инструмент перед покупкой.</p>
+        </div>
+        <div class="adv-card">
+          <div class="adv-icon">📲</div>
+          <h4 data-i18n="adv6_title">Быстрый ответ</h4>
+          <p data-i18n="adv6_text">Пишите в WhatsApp или Instagram — отвечаем быстро и помогаем с выбором без лишней волокиты.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="how_tag">Как это работает</span>
+        <h2><span data-i18n="how_title1">Купить инструмент</span> <span class="red" data-i18n="how_title2">легко</span></h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4 data-i18n="step1_title">Выберите инструмент</h4>
+            <p data-i18n="step1_text">Просмотрите каталог или напишите нам — поможем подобрать нужную модель</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4 data-i18n="step2_title">Оформите заказ</h4>
+            <p data-i18n="step2_text">Свяжитесь с нами через Instagram, WhatsApp или форму на сайте</p>
+          </div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4 data-i18n="step3_title">Получите товар</h4>
+            <p data-i18n="step3_text">Доставим курьером или вы можете забрать самовывозом</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="brands" id="brands">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="brands_tag">Бренды</span>
+        <h2><span data-i18n="brands_title1">Наши</span> <span class="red" data-i18n="brands_title2">бренды</span></h2>
+        <p data-i18n="brands_sub">Работаем с проверенными производителями — качество подтверждено тысячами клиентов</p>
+      </div>
+      <div class="brands-grid">
+        <div class="brand-card nanwei-card">
+          <span>NANWEI</span>
+          <a href="Nanwei Power Tools（邢）.pdf" target="_blank" class="catalog-btn" data-i18n="nanwei_catalog_btn">📄 Скачать каталог</a>
+        </div>
+        <div class="brand-card"><span>KEDR</span></div>
+        <div class="brand-card"><span>TASKUM</span></div>
+        <div class="brand-card"><span>KARBON</span></div>
+        <div class="brand-card"><span>RUNNIX</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="reviews_tag">Отзывы</span>
+        <h2><span data-i18n="reviews_title1">Что говорят</span> <span class="red" data-i18n="reviews_title2">наши клиенты</span></h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p data-i18n="review1_text">"Заказал перфоратор Nanwei, доставили на следующий день. Упаковка отличная, инструмент оригинал. Буду заказывать ещё!"</p>
+          <div class="review-author">
+            <div class="review-avatar">А</div>
+            <div><strong>Алибек</strong><span>Алматы</span></div>
+          </div>
+        </div>
+        <div class="review-card review-card--featured">
+          <div class="review-stars">★★★★★</div>
+          <p data-i18n="review2_text">"Отличный магазин! Помогли с выбором шуруповёрта под мои задачи. Цены адекватные, качество на высоте. Рекомендую всем!"</p>
+          <div class="review-author">
+            <div class="review-avatar">Д</div>
+            <div><strong>Дмитрий</strong><span>Астана</span></div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p data-i18n="review3_text">"Покупаю здесь уже третий раз. Всегда оригинал, всегда быстро. Лучший магазин электроинструментов в Казахстане!"</p>
+          <div class="review-author">
+            <div class="review-avatar">Н</div>
+            <div><strong>Нурлан</strong><span>Шымкент</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-info">
+        <span class="section-tag-light" data-i18n="contact_tag">Контакты</span>
+        <h2 data-i18n="contact_title">Готовы помочь<br />с выбором!</h2>
+        <p data-i18n="contact_sub">Свяжитесь с нами любым удобным способом — ответим быстро и поможем подобрать нужный инструмент.</p>
+        <div class="contact-methods">
+          <a href="https://www.instagram.com/instrumentskz" target="_blank" class="cm-item">
+            <span class="cm-icon">📸</span>
+            <div><strong>Instagram</strong><span>@instrumentskz</span></div>
+          </a>
+          <a href="https://wa.me/77010514033" target="_blank" class="cm-item">
+            <span class="cm-icon">💬</span>
+            <div><strong>WhatsApp</strong><span>+7 701 051 4033</span></div>
+          </a>
+          <a href="tel:+77010514033" class="cm-item">
+            <span class="cm-icon">📞</span>
+            <div><strong data-i18n="contact_phone">Телефон</strong><span>+7 701 051 4033</span></div>
+          </a>
+          <div class="cm-item">
+            <span class="cm-icon">📍</span>
+            <div><strong data-i18n="contact_addr_title">Рынок Ялян, Алматы</strong><span data-i18n="contact_addr_sub">N ряд, бутик 47</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact" />
+          <p style="display:none"><input name="bot-field" /></p>
+          <h3 data-i18n="contact_form_title">Оставить заявку</h3>
+          <div class="form-row"><input type="text" name="name" data-i18n-placeholder="form_name" placeholder="Ваше имя" required /></div>
+          <div class="form-row"><input type="tel" name="phone" data-i18n-placeholder="form_phone" placeholder="Номер телефона" required /></div>
+          <div class="form-row"><textarea name="message" data-i18n-placeholder="contact_message" placeholder="Какой инструмент вас интересует?" rows="4"></textarea></div>
+          <button type="submit" class="btn-primary btn-full" data-i18n="contact_form_btn">Отправить заявку →</button>
+          <p class="form-note" data-i18n="contact_form_note">Перезвоним в течение 30 минут</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Instruments<span class="red">KZ</span></span>
+        </a>
+        <p data-i18n="footer_desc">Профессиональные электроинструменты с доставкой по Алматы и всему Казахстану. Подбираем как для себя.</p>
+        <a href="https://www.instagram.com/instrumentskz" target="_blank" class="insta-btn">📸 <span data-i18n="footer_insta">Подписаться в Instagram</span></a>
+      </div>
+      <div class="footer-links">
+        <h5 data-i18n="catalog_tag">Каталог</h5>
+        <a href="#catalog" data-i18n="cat_drills">Дрели и перфораторы</a>
+        <a href="#catalog" data-i18n="cat_screwdrivers">Шуруповёрты</a>
+        <a href="#catalog" data-i18n="cat_grinders">Болгарки (УШМ)</a>
+        <a href="#catalog" data-i18n="cat_saws">Пилы и лобзики</a>
+        <a href="#catalog" data-i18n="cat_welding">Сварочное оборудование</a>
+      </div>
+      <div class="footer-links">
+        <h5 data-i18n="footer_company">Компания</h5>
+        <a href="#about" data-i18n="nav_about">О нас</a>
+        <a href="#advantages" data-i18n="nav_advantages">Преимущества</a>
+        <a href="#brands" data-i18n="nav_brands">Бренды</a>
+        <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      </div>
+      <div class="footer-links">
+        <h5 data-i18n="nav_brands">Бренды</h5>
+        <a href="#brands">Nanwei</a>
+        <a href="#brands">Kedr</a>
+        <a href="#brands">Taskum</a>
+        <a href="#brands">Karbon</a>
+        <a href="#brands">Runnix</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span data-i18n="footer_copy">© 2024 InstrumentsKZ. Все права защищены.</span>
+        <span>Казахстан 🇰🇿</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">✅ <span data-i18n="toast_msg">Заявка отправлена! Перезвоним скоро.</span></div>
+
+  <!-- CATEGORY MODAL -->
+  <div class="modal-overlay" id="categoryModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeCategoryModal">✕</button>
+      <h2 class="modal-title" id="categoryModalTitle"></h2>
+      <div class="modal-products-grid" id="categoryProductsGrid"></div>
+      <div class="modal-empty" id="categoryEmpty">
+        <span>🔧</span>
+        <p>Скоро здесь появятся товары.<br/>Напишите нам — расскажем о наличии!</p>
+        <a href="#contact" class="btn-primary" onclick="closeAllModals()">Связаться →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box modal-box--product">
+      <button class="modal-close" id="closeProductModal">✕</button>
+      <div class="product-detail">
+        <div class="product-detail-img">
+          <img id="productDetailImg" src="" alt="" />
+          <div class="gallery-thumbs" id="galleryThumbs"></div>
+          <div class="gallery-nav">
+            <button class="gallery-prev" id="galleryPrev">‹</button>
+            <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+            <button class="gallery-next" id="galleryNext">›</button>
+          </div>
+        </div>
+        <div class="product-detail-info">
+          <span class="product-brand" id="productBrand"></span>
+          <h1 class="product-name" id="productName"></h1>
+          <div class="product-price" id="productPrice"></div>
+          <div class="product-quality-badge">✔ Гарантируем лучшее качество</div>
+          <p class="product-desc" id="productDesc"></p>
+          <div class="product-specs-wrap">
+            <h4>Характеристики</h4>
+            <ul class="product-specs-list" id="productSpecsList"></ul>
+          </div>
+          <a href="https://wa.me/77010514033" target="_blank" class="btn-primary btn-lg">
+            💬 Заказать в WhatsApp
+          </a>
+          <a href="tel:+77010514033" class="btn-ghost-dark">
+            📞 Позвонить
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<script src="translations.js"></script>
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
