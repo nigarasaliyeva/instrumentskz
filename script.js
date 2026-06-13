@@ -307,6 +307,49 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// ===== HERO VIDEO SLIDER =====
+let heroVideoIndex = 0;
+const heroVideos = document.querySelectorAll('.hero-video');
+const heroVidDots = document.querySelectorAll('.hero-vid-dot');
+
+function goHeroVideo(index) {
+  heroVideos[heroVideoIndex].classList.remove('active');
+  heroVideos[heroVideoIndex].pause();
+  heroVidDots[heroVideoIndex].classList.remove('active');
+  heroVideoIndex = (index + heroVideos.length) % heroVideos.length;
+  heroVideos[heroVideoIndex].classList.add('active');
+  heroVideos[heroVideoIndex].play();
+  heroVidDots[heroVideoIndex].classList.add('active');
+}
+
+function changeHeroVideo(dir) {
+  goHeroVideo(heroVideoIndex + dir);
+}
+
+// ===== CONTACT MODAL =====
+function openContactModal() {
+  document.getElementById('contactModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeContactModal() {
+  document.getElementById('contactModal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function submitContactForm(e) {
+  e.preventDefault();
+  closeContactModal();
+  const toast = document.getElementById('toast');
+  toast.textContent = '✅ Заявка принята! Свяжемся с вами скоро.';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  e.target.reset();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('contactModal').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeContactModal();
+  });
+});
+
 // ===== NAVBAR =====
 // Navbar scroll effect
 const navbar = document.getElementById('navbar');

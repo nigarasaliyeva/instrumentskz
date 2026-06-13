@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InstrumentsKZ — Электроинструменты в Казахстане</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Instrument+Serif:ital@1&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -51,15 +51,24 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
+    <!-- VIDEO SLIDER BACKGROUND -->
+    <div class="hero-video-slider" id="heroVideoSlider">
+      <video class="hero-video active" src="video 1.MOV" autoplay muted loop playsinline></video>
+      <video class="hero-video" src="video 2.MOV" muted loop playsinline></video>
+    </div>
     <div class="hero-bg-overlay"></div>
     <div class="hero-sparkles"></div>
     <div class="hero-sparkles hero-sparkles--2"></div>
-    <div class="hero-drill-wrap">
-      <img src="drill.png" alt="" class="hero-drill" id="heroDrill" />
+    <!-- VIDEO NAV -->
+    <button class="hero-vid-prev" onclick="changeHeroVideo(-1)">‹</button>
+    <button class="hero-vid-next" onclick="changeHeroVideo(1)">›</button>
+    <div class="hero-vid-dots">
+      <span class="hero-vid-dot active" onclick="goHeroVideo(0)"></span>
+      <span class="hero-vid-dot" onclick="goHeroVideo(1)"></span>
     </div>
     <div class="container hero-inner">
       <div class="hero-content">
-        <span class="hero-badge">🔧 <span data-i18n="hero_badge">Рынок Ялян · Алматы · N ряд, бутик 47</span></span>
+        <span class="hero-badge"><span class="badge-dot"></span><span data-i18n="hero_badge">Рынок Ялян · Алматы · N ряд, бутик 47</span></span>
         <h1 class="hero-title">
           <span data-i18n="hero_title1">Подбираем инструмент</span><br />
           <span class="red" data-i18n="hero_title2">как для себя</span>
@@ -69,7 +78,7 @@
         </p>
         <div class="hero-btns">
           <a href="#catalog" class="btn-primary btn-lg" data-i18n="hero_btn_catalog">Смотреть каталог</a>
-          <a href="#contact" class="btn-ghost btn-lg" data-i18n="hero_btn_contact">Связаться с нами</a>
+          <button onclick="openContactModal()" class="btn-ghost btn-lg" data-i18n="hero_btn_contact">Связаться с нами</button>
         </div>
         <div class="hero-stats">
           <div class="stat">
@@ -86,34 +95,6 @@
             <strong>Алматы</strong>
             <span data-i18n="stat_address">Рынок Ялян, N ряд 47</span>
           </div>
-        </div>
-      </div>
-      <div class="hero-form-wrap">
-        <div class="hero-form">
-          <h3 data-i18n="form_title">Получить консультацию</h3>
-          <p data-i18n="form_sub">Поможем подобрать нужный инструмент</p>
-          <form name="hero-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field2">
-            <input type="hidden" name="form-name" value="hero-contact" />
-            <p style="display:none"><input name="bot-field2" /></p>
-            <div class="form-row">
-              <input type="text" name="name" data-i18n-placeholder="form_name" placeholder="Ваше имя" required />
-            </div>
-            <div class="form-row">
-              <input type="tel" name="phone" data-i18n-placeholder="form_phone" placeholder="Номер телефона" required />
-            </div>
-            <div class="form-row">
-              <select name="category">
-                <option value="" data-i18n="form_category">Категория инструмента</option>
-                <option data-i18n="cat_drills">Дрели и перфораторы</option>
-                <option data-i18n="cat_screwdrivers">Шуруповёрты</option>
-                <option data-i18n="cat_grinders">Болгарки (УШМ)</option>
-                <option data-i18n="cat_saws">Пилы и лобзики</option>
-                <option data-i18n="cat_welding">Сварочное оборудование</option>
-                <option data-i18n="cat_other">Другое</option>
-              </select>
-            </div>
-            <button type="submit" class="btn-primary btn-full" data-i18n="form_btn">Получить консультацию →</button>
-          </form>
         </div>
       </div>
     </div>
@@ -156,13 +137,13 @@
       <div class="about-content">
         <span class="section-tag" data-i18n="about_tag">Мы</span>
         <h2><span data-i18n="about_title1">Подбираем инструмент</span> <span class="red" data-i18n="about_title2">как для себя</span></h2>
-        <p data-i18n="about_p1">InstrumentsKZ — интернет-магазин, где вы можете выбрать и заказать товары по привлекательной цене с возможностью прийти и приобрести выбранный товар лично. Мы работаем ТОЛЬКО с проверенными компаниями и не сомневаемся в качестве предлагаемых товаров.</p>
-        <p data-i18n="about_p2">Мы закупаем товар напрямую без посредников, не арендуем дорогие торговые площади и сводим к минимуму затраты — всё это позволяет предлагать вам лучшие цены. Вам не нужно тратить время на поиск — нужный товар по умеренной цене уже у нас!</p>
+        <p data-i18n="about_p1">InstrumentsKZ — это магазин, где весь профессиональный и бытовой электроинструмент собран в одном месте. Мы тщательно отбираем каждый товар и работаем только с надёжными поставщиками — так что в качестве можно не сомневаться.</p>
+        <p data-i18n="about_p2">Закупаем напрямую у производителей, без лишних посредников — именно поэтому у нас честные цены. Больше не нужно объезжать десятки магазинов: всё нужное уже здесь, и доставим в любой город Казахстана.</p>
         <div class="about-features">
-          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f1">Прямые поставки без посредников</span></div>
-          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f2">Только проверенные компании</span></div>
-          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f3">Доставка по всему Казахстану</span></div>
-          <div class="af-item"><span class="af-icon">✅</span><span data-i18n="about_f4">Приём заказов 24/7</span></div>
+          <div class="af-item"><span class="af-icon">→</span><span data-i18n="about_f1">Прямые поставки без посредников</span></div>
+          <div class="af-item"><span class="af-icon">→</span><span data-i18n="about_f2">Только проверенные компании</span></div>
+          <div class="af-item"><span class="af-icon">→</span><span data-i18n="about_f3">Доставка по всему Казахстану</span></div>
+          <div class="af-item"><span class="af-icon">→</span><span data-i18n="about_f4">Приём заказов 24/7</span></div>
         </div>
         <div class="about-delivery">
           <div class="ad-item">🚚 <span>Доставка во все города Казахстана</span></div>
@@ -419,6 +400,26 @@
     </div>
   </section>
 
+  <!-- MAP -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-header">
+        <span class="section-tag">Мы на карте</span>
+        <h2>Рынок Ялян, Алматы — <span class="red">N ряд, бутик 47</span></h2>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=43.287343,76.891444&z=16&output=embed"
+          width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <a href="https://2gis.kz/almaty/geo/70000001048528535/76.891444,43.287343" target="_blank" class="map-link">
+          📍 Открыть в 2GIS →
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -513,6 +514,32 @@
     </div>
   </div>
 
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal-box" style="max-width:480px">
+    <button class="modal-close" onclick="closeContactModal()">✕</button>
+    <div class="hero-form" style="box-shadow:none;background:none;padding:0">
+      <h3>Получить консультацию</h3>
+      <p>Поможем подобрать нужный инструмент</p>
+      <form onsubmit="submitContactForm(event)">
+        <div class="form-row"><input type="text" name="name" placeholder="Ваше имя" required /></div>
+        <div class="form-row"><input type="tel" name="phone" placeholder="Номер телефона" required /></div>
+        <div class="form-row">
+          <select name="category">
+            <option value="">Категория инструмента</option>
+            <option>Дрели и перфораторы</option>
+            <option>Шуруповёрты</option>
+            <option>Болгарки (УШМ)</option>
+            <option>Пилы и лобзики</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Получить консультацию →</button>
+      </form>
+    </div>
+  </div>
+</div>
 
 <script src="translations.js"></script>
   <script src="products.js"></script>
