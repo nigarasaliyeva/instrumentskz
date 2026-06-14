@@ -1,3 +1,62 @@
+// ===== SEARCH =====
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('active');
+  setTimeout(() => document.getElementById('searchInput').focus(), 100);
+}
+function closeSearch() {
+  document.getElementById('searchOverlay').classList.remove('active');
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').innerHTML = '';
+}
+function runSearch(query) {
+  const results = document.getElementById('searchResults');
+  query = query.trim().toLowerCase();
+  if (!query) { results.innerHTML = ''; return; }
+
+  const matches = [];
+  Object.values(PRODUCTS).forEach(category => {
+    category.forEach(p => {
+      if (
+        p.name.toLowerCase().includes(query) ||
+        p.brand.toLowerCase().includes(query) ||
+        (p.description && p.description.toLowerCase().includes(query))
+      ) matches.push(p);
+    });
+  });
+
+  if (matches.length === 0) {
+    results.innerHTML = '<div class="search-empty">Ничего не найдено</div>';
+    return;
+  }
+  results.innerHTML = matches.slice(0, 8).map(p => `
+    <div class="search-result-item" onclick="selectSearchResult('${p.id}')">
+      <img class="search-result-img" src="${p.image}" alt="${p.name}" />
+      <div class="search-result-info">
+        <h5>${p.name}</h5>
+        <span>${p.price}</span>
+      </div>
+    </div>
+  `).join('');
+}
+function selectSearchResult(id) {
+  closeSearch();
+  let found = null, foundCat = null;
+  Object.entries(PRODUCTS).forEach(([cat, items]) => {
+    const p = items.find(x => x.id === id);
+    if (p) { found = p; foundCat = cat; }
+  });
+  if (found) openProductModal(found);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSearch();
+});
+
+// ===== PAGE LOADER =====
+window.addEventListener('load', () => {
+  const loader = document.getElementById('pageLoader');
+  setTimeout(() => loader.classList.add('hidden'), 300);
+});
+
 // ===== SPARKS ANIMATION (disabled) =====
 (function () {
   return; // sparks removed
@@ -396,16 +455,14 @@ function handleSubmit(e) {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
+      entry.target.classList.add('scroll-visible');
+      observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.08 });
 
-document.querySelectorAll('.cat-card, .adv-card, .brand-card, .review-card, .step').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+document.querySelectorAll('.cat-card, .adv-outer, .brand-card, .review-card, .step').forEach(el => {
+  el.classList.add('scroll-hidden');
   observer.observe(el);
 });
 
