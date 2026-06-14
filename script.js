@@ -307,24 +307,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// ===== HERO VIDEO SLIDER =====
-let heroVideoIndex = 0;
-const heroVideos = document.querySelectorAll('.hero-video');
-const heroVidDots = document.querySelectorAll('.hero-vid-dot');
+// ===== SPOTLIGHT CURSOR EFFECT =====
+(function() {
+  const revealLayer = document.getElementById('heroRevealLayer');
+  if (!revealLayer) return;
 
-function goHeroVideo(index) {
-  heroVideos[heroVideoIndex].classList.remove('active');
-  heroVideos[heroVideoIndex].pause();
-  heroVidDots[heroVideoIndex].classList.remove('active');
-  heroVideoIndex = (index + heroVideos.length) % heroVideos.length;
-  heroVideos[heroVideoIndex].classList.add('active');
-  heroVideos[heroVideoIndex].play();
-  heroVidDots[heroVideoIndex].classList.add('active');
-}
+  let mouse = { x: -999, y: -999 };
+  let smooth = { x: -999, y: -999 };
 
-function changeHeroVideo(dir) {
-  goHeroVideo(heroVideoIndex + dir);
-}
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function loop() {
+    smooth.x += (mouse.x - smooth.x) * 0.1;
+    smooth.y += (mouse.y - smooth.y) * 0.1;
+    revealLayer.style.setProperty('--mx', smooth.x + 'px');
+    revealLayer.style.setProperty('--my', smooth.y + 'px');
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
 
 // ===== CONTACT MODAL =====
 function openContactModal() {
@@ -404,22 +409,3 @@ document.querySelectorAll('.cat-card, .adv-card, .brand-card, .review-card, .ste
   observer.observe(el);
 });
 
-// Hero form — submit to Netlify, then show toast
-document.querySelector('.hero-form form').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const form = this;
-  const data = new FormData(form);
-  fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
-    .then(() => {
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
-      form.reset();
-    })
-    .catch(() => {
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3500);
-      form.reset();
-    });
-});

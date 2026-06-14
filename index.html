@@ -51,21 +51,11 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <!-- VIDEO SLIDER BACKGROUND -->
-    <div class="hero-video-slider" id="heroVideoSlider">
-      <video class="hero-video active" src="video 1.MOV" autoplay muted loop playsinline></video>
-      <video class="hero-video" src="video 2.MOV" muted loop playsinline></video>
-    </div>
+    <!-- BASE BACKGROUND IMAGE (Ken Burns zoom) -->
+    <div class="hero-bg-img hero-zoom" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85')"></div>
+    <!-- SPOTLIGHT REVEAL LAYER (second image, revealed by cursor) -->
+    <div class="hero-reveal-layer" id="heroRevealLayer" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_201152_bba90a12-bf12-459f-91f0-51f237dbaf3b.png&w=1280&q=85')"></div>
     <div class="hero-bg-overlay"></div>
-    <div class="hero-sparkles"></div>
-    <div class="hero-sparkles hero-sparkles--2"></div>
-    <!-- VIDEO NAV -->
-    <button class="hero-vid-prev" onclick="changeHeroVideo(-1)">‹</button>
-    <button class="hero-vid-next" onclick="changeHeroVideo(1)">›</button>
-    <div class="hero-vid-dots">
-      <span class="hero-vid-dot active" onclick="goHeroVideo(0)"></span>
-      <span class="hero-vid-dot" onclick="goHeroVideo(1)"></span>
-    </div>
     <div class="container hero-inner">
       <div class="hero-content">
         <span class="hero-badge"><span class="badge-dot"></span><span data-i18n="hero_badge">Рынок Ялян · Алматы · N ряд, бутик 47</span></span>
