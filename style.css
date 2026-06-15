@@ -212,7 +212,7 @@ h1 .red, h2 .red {
   flex-shrink: 0;
 }
 .logo-icon { font-size: 24px; }
-.logo-img { height: 40px; width: auto; object-fit: contain; display: block; }
+.logo-img { height: 64px; width: auto; object-fit: contain; display: block; }
 
 .nav-links {
   display: flex;
@@ -595,7 +595,7 @@ h1 .red, h2 .red {
   transition: opacity 1s ease 0.5s;
 }
 
-.about { padding: 40px 0 100px; background: var(--dark); }
+.about { padding: 100px 0; background: var(--dark); }
 .about-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
