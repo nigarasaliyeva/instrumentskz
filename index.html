@@ -65,49 +65,57 @@
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-bg-img hero-zoom" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85')"></div>
-    <div class="hero-reveal-layer" id="heroRevealLayer"></div>
-    <div class="hero-bg-overlay"></div>
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <span class="hero-badge"><span class="badge-dot"></span><span data-i18n="hero_badge">Рынок Ялян · Алматы · N ряд, бутик 47</span></span>
-        <h1 class="hero-title">
-          <span data-i18n="hero_title1">Подбираем инструмент</span><br />
-          <span class="red" data-i18n="hero_title2">как для себя</span>
-        </h1>
-        <p class="hero-sub" data-i18n="hero_sub">
-          №1 магазин электроинструментов в Казахстане. Проверенное качество, честные цены, надёжная гарантия. Более 1000 довольных клиентов — и это только начало. Доставка по Алматы и всей стране.
-        </p>
-        <div class="hero-btns">
-          <a href="#catalog" class="btn-primary btn-lg" data-i18n="hero_btn_catalog">Смотреть каталог</a>
-          <button onclick="openContactModal()" class="btn-ghost btn-lg" data-i18n="hero_btn_contact">Связаться с нами</button>
-        </div>
-        <div class="hero-stats">
-          <div class="stat">
-            <strong>1000+</strong>
-            <span data-i18n="stat_clients">Довольных клиентов</span>
+  <!-- HERO SLIDER -->
+  <div class="hero-slider" id="heroSlider">
+
+    <!-- SLIDE 1: main hero -->
+    <section class="hero hero-slide" id="hero">
+      <div class="hero-bg-img hero-zoom" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85')"></div>
+      <div class="hero-reveal-layer" id="heroRevealLayer"></div>
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge"><span class="badge-dot"></span><span data-i18n="hero_badge">Рынок Ялян · Алматы · N ряд, бутик 47</span></span>
+          <h1 class="hero-title">
+            <span data-i18n="hero_title1">Подбираем инструмент</span><br />
+            <span class="red" data-i18n="hero_title2">как для себя</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            №1 магазин электроинструментов в Казахстане. Проверенное качество, честные цены, надёжная гарантия. Более 1000 довольных клиентов — и это только начало. Доставка по Алматы и всей стране.
+          </p>
+          <div class="hero-btns">
+            <a href="#catalog" class="btn-primary btn-lg" data-i18n="hero_btn_catalog">Смотреть каталог</a>
+            <button onclick="openContactModal()" class="btn-ghost btn-lg" data-i18n="hero_btn_contact">Связаться с нами</button>
           </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <strong data-i18n="stat_guarantee_title">Качество</strong>
-            <span data-i18n="stat_guarantee_sub">Проверенные бренды</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <strong>Алматы</strong>
-            <span data-i18n="stat_address">Рынок Ялян, N ряд 47</span>
+          <div class="hero-stats">
+            <div class="stat"><strong>1000+</strong><span data-i18n="stat_clients">Довольных клиентов</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong data-i18n="stat_guarantee_title">Качество</strong><span data-i18n="stat_guarantee_sub">Проверенные бренды</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><strong>Алматы</strong><span data-i18n="stat_address">Рынок Ялян, N ряд 47</span></div>
           </div>
         </div>
       </div>
+      <div class="hero-scroll-hint">
+        <span data-i18n="scroll_hint">Листайте вниз</span>
+        <div class="scroll-arrow">↓</div>
+      </div>
+    </section>
 
+    <!-- SLIDE 2: video -->
+    <section class="hero hero-slide hero-slide--video">
+      <video id="heroVideo" autoplay muted loop playsinline>
+        <source src="hero-video.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-bg-overlay"></div>
+    </section>
+
+    <!-- DOTS -->
+    <div class="hero-dots">
+      <span class="hero-dot active" data-idx="0"></span>
+      <span class="hero-dot" data-idx="1"></span>
     </div>
-    <div class="hero-scroll-hint">
-      <span data-i18n="scroll_hint">Листайте вниз</span>
-      <div class="scroll-arrow">↓</div>
-    </div>
-  </section>
+  </div>
 
   <!-- BRANDS TICKER -->
   <section class="brands-ticker">
@@ -350,7 +358,6 @@
       <div class="brands-grid">
         <div class="brand-card nanwei-card">
           <span>NANWEI</span>
-          <a href="Nanwei Power Tools（邢）.pdf" target="_blank" class="catalog-btn" data-i18n="nanwei_catalog_btn">📄 Скачать каталог</a>
         </div>
         <div class="brand-card"><span>KEDR</span></div>
         <div class="brand-card"><span>TASKUM</span></div>
