@@ -1835,7 +1835,7 @@ h1 .red, h2 .red {
 .modal-empty p { font-size: 16px; line-height: 1.6; margin-bottom: 24px; }
 
 /* Product detail modal */
-.modal-box--product { max-width: 600px; }
+.modal-box--product { max-width: 600px; color: #111; }
 .product-detail {
   display: flex;
   flex-direction: column;
