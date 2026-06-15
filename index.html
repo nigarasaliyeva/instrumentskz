@@ -69,7 +69,7 @@
   <div class="hero-slider" id="heroSlider">
 
     <!-- SLIDE 1: main hero -->
-    <section class="hero hero-slide" id="hero">
+    <section class="hero hero-slide active" id="hero">
       <div class="hero-bg-img hero-zoom" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85')"></div>
       <div class="hero-reveal-layer" id="heroRevealLayer"></div>
       <div class="hero-bg-overlay"></div>
@@ -102,19 +102,6 @@
       </div>
     </section>
 
-    <!-- SLIDE 2: video -->
-    <section class="hero hero-slide hero-slide--video">
-      <video id="heroVideo" autoplay muted loop playsinline>
-        <source src="hero-video.mp4" type="video/mp4" />
-      </video>
-      <div class="hero-bg-overlay"></div>
-    </section>
-
-    <!-- DOTS -->
-    <div class="hero-dots">
-      <span class="hero-dot active" data-idx="0"></span>
-      <span class="hero-dot" data-idx="1"></span>
-    </div>
   </div>
 
   <!-- BRANDS TICKER -->
@@ -137,6 +124,13 @@
       <span data-i18n="ticker2">Выгодные цены</span><span class="dot">●</span>
       <span data-i18n="ticker3">Доставка по Алматы</span><span class="dot">●</span>
     </div>
+  </section>
+
+  <!-- VIDEO SECTION -->
+  <section class="video-section">
+    <video autoplay muted loop playsinline>
+      <source src="hero-video.mp4" type="video/mp4" />
+    </video>
   </section>
 
   <!-- ABOUT -->
