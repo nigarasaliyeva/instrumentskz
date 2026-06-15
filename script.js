@@ -314,7 +314,9 @@ document.getElementById('galleryNext').addEventListener('click', () => {
 
 function openCategoryModal(category, title) {
   document.getElementById('categoryModalTitle').textContent = title;
-  const products = PRODUCTS[category] || [];
+  const products = category === 'all'
+    ? Object.values(PRODUCTS).flat()
+    : PRODUCTS[category] || [];
   const grid = document.getElementById('categoryProductsGrid');
   const empty = document.getElementById('categoryEmpty');
   if (products.length === 0) {
