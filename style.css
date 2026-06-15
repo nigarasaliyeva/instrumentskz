@@ -31,6 +31,10 @@ html { scroll-behavior: smooth; }
   align-items: center;
   justify-content: center;
   transition: opacity 0.5s ease;
+  animation: forceHide 0.4s ease 3s forwards;
+}
+@keyframes forceHide {
+  to { opacity: 0; pointer-events: none; }
 }
 #pageLoader.hidden {
   opacity: 0;
@@ -557,7 +561,41 @@ h1 .red, h2 .red {
 }
 
 /* ===== ABOUT ===== */
-.about { padding: 100px 0; background: var(--dark); }
+/* ===== 3D MODEL SECTION ===== */
+.model3d-section {
+  position: relative;
+  width: 100%;
+  height: 38vh;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#handsaw3d {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+#handsaw3d:active { cursor: grabbing; }
+.model3d-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+}
+
+.about { padding: 40px 0 100px; background: var(--dark); }
 .about-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1865,7 +1903,7 @@ h1 .red, h2 .red {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
-  .hero-inner { grid-template-columns: 1fr; }
+  .hero-inner { text-align: center; align-items: center; }
   .hero-form-wrap { display: none; }
   .about-inner { grid-template-columns: 1fr; gap: 48px; }
   .about-images { margin-bottom: 30px; }

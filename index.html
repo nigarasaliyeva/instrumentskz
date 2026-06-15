@@ -6,6 +6,14 @@
   <title>InstrumentsKZ — Электроинструменты в Казахстане</title>
   <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Instrument+Serif:ital@1&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.167.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.167.1/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -59,9 +67,7 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <!-- BASE BACKGROUND IMAGE (Ken Burns zoom) -->
     <div class="hero-bg-img hero-zoom" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85')"></div>
-    <!-- SPOTLIGHT REVEAL LAYER (second image, revealed by cursor) -->
     <div class="hero-reveal-layer" id="heroRevealLayer"></div>
     <div class="hero-bg-overlay"></div>
     <div class="container hero-inner">
@@ -95,6 +101,7 @@
           </div>
         </div>
       </div>
+
     </div>
     <div class="hero-scroll-hint">
       <span data-i18n="scroll_hint">Листайте вниз</span>
@@ -122,6 +129,12 @@
       <span data-i18n="ticker2">Выгодные цены</span><span class="dot">●</span>
       <span data-i18n="ticker3">Доставка по Алматы</span><span class="dot">●</span>
     </div>
+  </section>
+
+  <!-- 3D MODEL SHOWCASE -->
+  <section class="model3d-section" id="model3d-section">
+    <canvas id="handsaw3d"></canvas>
+    <div class="model3d-hint">Крутите курсором</div>
   </section>
 
   <!-- ABOUT -->
@@ -611,5 +624,6 @@
 <script src="translations.js"></script>
   <script src="products.js"></script>
   <script src="script.js"></script>
+  <script type="module" src="handsaw3d.js"></script>
 </body>
 </html>

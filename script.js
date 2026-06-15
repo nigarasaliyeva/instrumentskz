@@ -52,10 +52,13 @@ document.addEventListener('keydown', e => {
 });
 
 // ===== PAGE LOADER =====
-window.addEventListener('load', () => {
+function hideLoader() {
   const loader = document.getElementById('pageLoader');
-  setTimeout(() => loader.classList.add('hidden'), 300);
-});
+  if (loader) loader.classList.add('hidden');
+}
+// Hide on DOMContentLoaded (fast), or after 2.5s max as fallback
+document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 300));
+setTimeout(hideLoader, 2500);
 
 // ===== SPARKS ANIMATION (disabled) =====
 (function () {
