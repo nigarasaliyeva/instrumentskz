@@ -40,12 +40,7 @@ function runSearch(query) {
 }
 function selectSearchResult(id) {
   closeSearch();
-  let found = null, foundCat = null;
-  Object.entries(PRODUCTS).forEach(([cat, items]) => {
-    const p = items.find(x => x.id === id);
-    if (p) { found = p; foundCat = cat; }
-  });
-  if (found) openProductModal(found);
+  window.location.href = 'product.html?id=' + id;
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeSearch();
@@ -329,7 +324,7 @@ function openCategoryModal(category, title) {
     grid.style.display = 'grid';
     empty.style.display = 'none';
     grid.innerHTML = products.map(p => `
-      <div class="modal-product-card" onclick="openProductModal(Object.values(PRODUCTS).flat().find(x=>x.id==='${p.id}'))">
+      <div class="modal-product-card" onclick="window.location.href='product.html?id=${p.id}'">
         <div class="modal-product-img"><img src="${p.image}" alt="${p.name}" /></div>
         <div class="modal-product-info">
           <h4>${p.name}</h4>

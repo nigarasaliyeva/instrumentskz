@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstrumentsKZ — Продукт</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .product-page {
+      min-height: 100vh;
+      background: var(--black);
+      padding-top: 160px;
+      padding-bottom: 80px;
+    }
+    .product-page-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .product-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .product-back-btn:hover { color: #fff; }
+    .product-back-btn svg { flex-shrink: 0; }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .product-layout { grid-template-columns: 1fr; gap: 32px; }
+      .product-page { padding-top: 120px; }
+    }
+
+    /* Gallery */
+    .product-gallery { position: sticky; top: 160px; }
+    .product-main-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1a1a1a;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      position: relative;
+      cursor: zoom-in;
+    }
+    .product-main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.15s;
+    }
+    .pg-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.55);
+      border: none;
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.2s;
+    }
+    .pg-arrow:hover { background: var(--red); }
+    .pg-arrow--prev { left: 10px; }
+    .pg-arrow--next { right: 10px; }
+    .pg-zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(0,0,0,0.5);
+      color: #ccc;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    /* Lightbox */
+    .pg-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .pg-lightbox.active { display: flex; }
+    .pg-lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+      user-select: none;
+    }
+    .pg-lightbox-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      background: none; border: none; color: #fff;
+      font-size: 32px; cursor: pointer; line-height: 1;
+    }
+    .pg-lightbox-close:hover { color: var(--red); }
+    .pg-lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.1);
+      border: none; color: #fff;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 20px;
+      transition: background 0.2s;
+    }
+    .pg-lightbox-arrow:hover { background: var(--red); }
+    .pg-lightbox-arrow--prev { left: 20px; }
+    .pg-lightbox-arrow--next { right: 20px; }
+    .pg-lightbox-counter {
+      position: absolute;
+      bottom: 20px;
+      color: #888;
+      font-size: 14px;
+    }
+    .product-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .product-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: #1a1a1a;
+      transition: border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .product-thumb.active { border-color: var(--red); }
+    .product-thumb:hover { border-color: rgba(212,43,43,0.5); }
+
+    /* Info */
+    .product-info { color: #fff; }
+    .product-brand-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .product-page-name {
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .product-page-price {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 28px;
+    }
+    .product-page-desc {
+      font-size: 15px;
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+    .product-page-specs {
+      background: #161616;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .product-page-specs h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+    .product-page-specs ul { list-style: none; }
+    .product-page-specs li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+      gap: 16px;
+    }
+    .product-page-specs li:last-child { border-bottom: none; }
+    .product-page-specs li span { color: #888; flex-shrink: 0; }
+    .product-page-specs li strong { color: #fff; text-align: right; }
+
+    .product-order-btn {
+      display: block;
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .product-order-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .product-order-btn:active { transform: translateY(0); }
+
+    /* Order form overlay */
+    .product-order-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-order-overlay.active { display: flex; }
+    .product-order-box {
+      background: #1a1a1a;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 460px;
+      width: 90%;
+      color: #fff;
+      position: relative;
+    }
+    .product-order-box h3 { font-size: 22px; margin-bottom: 8px; }
+    .product-order-box p { color: #888; font-size: 14px; margin-bottom: 24px; }
+    .product-order-box .close-btn {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: none; border: none; color: #888;
+      font-size: 22px; cursor: pointer; line-height: 1;
+    }
+    .product-order-box .close-btn:hover { color: #fff; }
+    .order-form-field {
+      margin-bottom: 14px;
+    }
+    .order-form-field input {
+      width: 100%;
+      background: #252525;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+    .order-form-field input:focus { border-color: var(--red); }
+    .order-product-info {
+      background: #252525;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #ccc;
+    }
+    .order-product-info strong { color: #fff; display: block; margin-bottom: 4px; }
+    .order-submit-btn {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .order-submit-btn:hover { background: var(--red-dark); }
+
+    /* not found */
+    .product-not-found {
+      text-align: center;
+      padding: 100px 24px;
+      color: #888;
+    }
+    .product-not-found h2 { color: #fff; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="pageLoader">
+    <div class="loader"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="InstrumentsKZ" class="logo-img" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="index.html#about">О нас</a>
+        <a href="index.html#brands">Бренды</a>
+        <a href="index.html#advantages">Преимущества</a>
+        <a href="index.html#contact">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.instagram.com/instrumentskz" target="_blank" class="btn-outline">Instagram</a>
+        <a href="index.html#contact" class="btn-primary">Купить сейчас</a>
+      </div>
+      <button class="burger" id="burger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#catalog">Каталог</a>
+      <a href="index.html#about">О нас</a>
+      <a href="index.html#brands">Бренды</a>
+      <a href="index.html#advantages">Преимущества</a>
+      <a href="index.html#contact">Контакты</a>
+    </div>
+  </header>
+
+  <!-- PRODUCT PAGE -->
+  <main class="product-page">
+    <div class="product-page-inner" id="productPageContent">
+      <!-- filled by JS -->
+    </div>
+  </main>
+
+  <!-- ORDER OVERLAY -->
+  <div class="product-order-overlay" id="productOrderOverlay">
+    <div class="product-order-box">
+      <button class="close-btn" id="closeOrderOverlay">&#10005;</button>
+      <h3>Оформить заказ</h3>
+      <p>Мы свяжемся с вами в ближайшее время</p>
+      <div class="order-product-info">
+        <strong id="overlayProductName"></strong>
+        <span id="overlayProductPrice"></span>
+      </div>
+      <form id="productOrderForm" netlify name="product-order">
+        <input type="hidden" name="form-name" value="product-order" />
+        <input type="hidden" name="product" id="overlayProductInput" />
+        <input type="hidden" name="price" id="overlayPriceInput" />
+        <div class="order-form-field">
+          <input type="text" name="name" placeholder="Ваше имя" required />
+        </div>
+        <div class="order-form-field">
+          <input type="tel" name="phone" placeholder="Номер телефона" required />
+        </div>
+        <button type="submit" class="order-submit-btn">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="pg-lightbox" id="pgLightbox">
+    <button class="pg-lightbox-close" id="pgLightboxClose">&#10005;</button>
+    <button class="pg-lightbox-arrow pg-lightbox-arrow--prev" id="pgLightboxPrev">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <img class="pg-lightbox-img" id="pgLightboxImg" src="" alt="" />
+    <button class="pg-lightbox-arrow pg-lightbox-arrow--next" id="pgLightboxNext">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="pg-lightbox-counter" id="pgLightboxCounter"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">✅ Заявка принята! Свяжемся с вами скоро.</div>
+
+  <script src="products.js"></script>
+  <script>
+    // Loader
+    function hideLoader() {
+      const l = document.getElementById('pageLoader');
+      if (l) l.classList.add('hidden');
+    }
+    document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 300));
+    setTimeout(hideLoader, 2500);
+
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Burger
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // Read product from URL
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+
+    let currentProduct = null;
+    if (productId) {
+      currentProduct = Object.values(PRODUCTS).flat().find(p => p.id === productId);
+    }
+
+    const container = document.getElementById('productPageContent');
+
+    if (!currentProduct) {
+      container.innerHTML = `
+        <div class="product-not-found">
+          <h2>Товар не найден</h2>
+          <p>Возможно, он был удалён или ссылка неверна.</p>
+          <br/>
+          <a href="index.html" class="btn-primary" style="display:inline-block;margin-top:16px;">На главную</a>
+        </div>`;
+    } else {
+      document.title = currentProduct.name + ' — InstrumentsKZ';
+      const images = currentProduct.images || [currentProduct.image];
+
+      container.innerHTML = `
+        <button class="product-back-btn" onclick="history.back()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Назад
+        </button>
+        <div class="product-layout">
+          <div class="product-gallery">
+            <div class="product-main-img-wrap" id="pgImgWrap" onclick="openLightbox(pgIndex)">
+              ${images.length > 1 ? `
+              <button class="pg-arrow pg-arrow--prev" onclick="event.stopPropagation(); pgMove(-1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="pg-arrow pg-arrow--next" onclick="event.stopPropagation(); pgMove(1)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+              </button>` : ''}
+              <img id="pgMainImg" src="${images[0]}" alt="${currentProduct.name}" />
+              <span class="pg-zoom-hint">🔍 нажмите для увеличения</span>
+            </div>
+            ${images.length > 1 ? `
+            <div class="product-thumbs" id="pgThumbs">
+              ${images.map((src, i) => `
+                <div class="product-thumb ${i===0?'active':''}" onclick="pgSetImg(${i})">
+                  <img src="${src}" alt="" />
+                </div>
+              `).join('')}
+            </div>` : ''}
+          </div>
+          <div class="product-info">
+            <span class="product-brand-badge">${currentProduct.brand}</span>
+            <h1 class="product-page-name">${currentProduct.name}</h1>
+            <div class="product-page-price">${currentProduct.price}</div>
+            ${currentProduct.description ? `<p class="product-page-desc">${currentProduct.description}</p>` : ''}
+            ${currentProduct.specs && currentProduct.specs.length ? `
+            <div class="product-page-specs">
+              <h4>Характеристики</h4>
+              <ul>
+                ${currentProduct.specs.map(s => `<li><span>${s.label}</span><strong>${s.value}</strong></li>`).join('')}
+              </ul>
+            </div>` : ''}
+            <button class="product-order-btn" onclick="openProductOrder()">Заказать</button>
+          </div>
+        </div>
+      `;
+    }
+
+    let pgImages = currentProduct ? (currentProduct.images || [currentProduct.image]) : [];
+    let pgIndex = 0;
+
+    function pgSetImg(i) {
+      pgIndex = i;
+      const img = document.getElementById('pgMainImg');
+      if (!img) return;
+      img.style.opacity = '0';
+      setTimeout(() => { img.src = pgImages[i]; img.style.opacity = '1'; }, 150);
+      document.querySelectorAll('.product-thumb').forEach((t, idx) => t.classList.toggle('active', idx === i));
+    }
+
+    function pgMove(dir) {
+      pgSetImg((pgIndex + dir + pgImages.length) % pgImages.length);
+    }
+
+    // Lightbox
+    function openLightbox(i) {
+      pgIndex = i;
+      document.getElementById('pgLightboxImg').src = pgImages[i];
+      document.getElementById('pgLightboxCounter').textContent = `${i + 1} / ${pgImages.length}`;
+      document.getElementById('pgLightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function lightboxMove(dir) {
+      pgIndex = (pgIndex + dir + pgImages.length) % pgImages.length;
+      document.getElementById('pgLightboxImg').src = pgImages[pgIndex];
+      document.getElementById('pgLightboxCounter').textContent = `${pgIndex + 1} / ${pgImages.length}`;
+    }
+
+    function closeLightbox() {
+      document.getElementById('pgLightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('pgLightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('pgLightboxPrev').addEventListener('click', () => lightboxMove(-1));
+    document.getElementById('pgLightboxNext').addEventListener('click', () => lightboxMove(1));
+    document.getElementById('pgLightbox').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeLightbox();
+    });
+
+    window.addEventListener('keydown', e => {
+      const lb = document.getElementById('pgLightbox');
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') lightboxMove(-1);
+      if (e.key === 'ArrowRight') lightboxMove(1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Order
+    function openProductOrder() {
+      if (!currentProduct) return;
+      document.getElementById('overlayProductName').textContent = currentProduct.name;
+      document.getElementById('overlayProductPrice').textContent = currentProduct.price;
+      document.getElementById('overlayProductInput').value = currentProduct.name;
+      document.getElementById('overlayPriceInput').value = currentProduct.price;
+      document.getElementById('productOrderOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('closeOrderOverlay').addEventListener('click', () => {
+      document.getElementById('productOrderOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    });
+    document.getElementById('productOrderOverlay').addEventListener('click', e => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('productOrderOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.getElementById('productOrderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
+        .finally(() => {
+          document.getElementById('productOrderOverlay').classList.remove('active');
+          document.body.style.overflow = '';
+          const toast = document.getElementById('toast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 4000);
+          this.reset();
+        });
+    });
+  </script>
+</body>
+</html>
