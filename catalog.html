@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — InstrumentsKZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .catalog-page {
+      min-height: 100vh;
+      background: var(--black);
+      padding-top: 160px;
+      padding-bottom: 80px;
+    }
+    .catalog-page-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .catalog-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gray);
+      font-size: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.2s;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .catalog-back-btn:hover { color: #fff; }
+
+    .catalog-title {
+      font-size: clamp(22px, 4vw, 38px);
+      font-weight: 800;
+      color: #fff;
+      flex: 1;
+    }
+    .catalog-count {
+      font-size: 13px;
+      color: var(--gray);
+      background: #1a1a1a;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    /* Product grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (max-width: 480px) {
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .catalog-page { padding-top: 110px; }
+      .catalog-page-inner { padding: 0 12px; }
+    }
+
+    .catalog-card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .catalog-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212,43,43,0.4);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+    .catalog-card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1a1a1a;
+      position: relative;
+    }
+    .catalog-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .catalog-card:hover .catalog-card-img img {
+      transform: scale(1.04);
+    }
+    .catalog-card-body {
+      padding: 14px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .catalog-card-name {
+      font-size: 13px;
+      color: #ddd;
+      line-height: 1.4;
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .catalog-card-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--red);
+      margin-top: auto;
+    }
+    .catalog-card-order {
+      display: block;
+      width: 100%;
+      background: rgba(212,43,43,0.12);
+      color: var(--red);
+      border: 1px solid rgba(212,43,43,0.3);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      font-family: inherit;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    .catalog-card-order:hover {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* Category filter tabs */
+    .catalog-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .catalog-tab {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #888;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .catalog-tab:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+    .catalog-tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+    @media (max-width: 480px) {
+      .catalog-card-name { font-size: 12px; }
+      .catalog-card-price { font-size: 15px; }
+      .catalog-card-body { padding: 10px 10px 12px; gap: 6px; }
+      .catalog-card-order { font-size: 12px; padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="pageLoader"><div class="loader"></div></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="InstrumentsKZ" class="logo-img" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="index.html#about">О нас</a>
+        <a href="index.html#brands">Бренды</a>
+        <a href="index.html#advantages">Преимущества</a>
+        <a href="index.html#contact">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://www.instagram.com/instrumentskz" target="_blank" class="btn-outline">Instagram</a>
+        <a href="index.html#contact" class="btn-primary">Купить сейчас</a>
+      </div>
+      <button class="burger" id="burger">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#catalog">Каталог</a>
+      <a href="index.html#about">О нас</a>
+      <a href="index.html#brands">Бренды</a>
+      <a href="index.html#advantages">Преимущества</a>
+      <a href="index.html#contact">Контакты</a>
+    </div>
+  </header>
+
+  <main class="catalog-page">
+    <div class="catalog-page-inner">
+      <div class="catalog-header">
+        <a href="index.html" class="catalog-back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Назад
+        </a>
+        <h1 class="catalog-title" id="catalogTitle">Каталог</h1>
+        <span class="catalog-count" id="catalogCount"></span>
+      </div>
+
+      <!-- Category tabs -->
+      <div class="catalog-tabs" id="catalogTabs"></div>
+
+      <!-- Grid -->
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">✅ Заявка принята! Свяжемся с вами скоро.</div>
+
+  <script src="products.js"></script>
+  <script>
+    function hideLoader() {
+      const l = document.getElementById('pageLoader');
+      if (l) l.classList.add('hidden');
+    }
+    document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 300));
+    setTimeout(hideLoader, 2500);
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    const CATEGORY_NAMES = {
+      all: 'Вся продукция',
+      drills: 'Дрели, перфораторы и шуруповёрты',
+      grinders: 'Болгарки (УШМ)',
+      saws: 'Пилы и кусторезы',
+      sets: 'Наборы и комплекты',
+      accessories: 'Оснастка и аксессуары',
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = params.get('category') || 'all';
+
+    function getProducts(cat) {
+      if (cat === 'all') return Object.values(PRODUCTS).flat().filter(p => p);
+      return (PRODUCTS[cat] || []).filter(p => p);
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('catalogTabs');
+      const cats = Object.keys(CATEGORY_NAMES).filter(k => {
+        if (k === 'all') return true;
+        return (PRODUCTS[k] || []).length > 0;
+      });
+      tabs.innerHTML = cats.map(k => `
+        <button class="catalog-tab ${k === activeCat ? 'active' : ''}" onclick="switchTab('${k}')">
+          ${CATEGORY_NAMES[k]}
+        </button>
+      `).join('');
+    }
+
+    function switchTab(cat) {
+      activeCat = cat;
+      history.replaceState(null, '', '?category=' + cat);
+      renderTabs();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const products = getProducts(activeCat);
+      const title = CATEGORY_NAMES[activeCat] || 'Каталог';
+      document.getElementById('catalogTitle').textContent = title;
+      document.title = title + ' — InstrumentsKZ';
+      document.getElementById('catalogCount').textContent = products.length + ' товаров';
+
+      const grid = document.getElementById('catalogGrid');
+      if (products.length === 0) {
+        grid.innerHTML = '<div style="color:#888;grid-column:1/-1;padding:60px 0;text-align:center;">Товары скоро появятся</div>';
+        return;
+      }
+      grid.innerHTML = products.map(p => `
+        <a class="catalog-card" href="product.html?id=${p.id}">
+          <div class="catalog-card-img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="catalog-card-body">
+            <div class="catalog-card-name">${p.name}</div>
+            <div class="catalog-card-price">${p.price}</div>
+            <span class="catalog-card-order">Подробнее →</span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>

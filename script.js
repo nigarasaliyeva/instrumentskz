@@ -341,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Category cards click
   document.querySelectorAll('.cat-card[data-category]').forEach(card => {
     card.addEventListener('click', () => {
-      openCategoryModal(card.dataset.category, card.dataset.title);
+      window.location.href = 'catalog.html?category=' + card.dataset.category;
     });
   });
 

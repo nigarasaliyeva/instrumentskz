@@ -2010,6 +2010,8 @@ h1 .red, h2 .red {
 @media (max-width: 768px) {
   .nav-links, .nav-actions { display: none; }
   .burger { display: block; }
+  .nav-inner { height: 70px; }
+  .logo-img { height: 60px; }
   .catalog-grid { grid-template-columns: 1fr; }
   .adv-grid { grid-template-columns: 1fr; }
   .brands-grid { grid-template-columns: repeat(2, 1fr); }
