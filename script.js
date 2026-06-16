@@ -329,7 +329,7 @@ function openCategoryModal(category, title) {
     grid.style.display = 'grid';
     empty.style.display = 'none';
     grid.innerHTML = products.map(p => `
-      <div class="modal-product-card" onclick="openProductModal(Object.values(PRODUCTS).flat().find(x=>x.id==='${p.id}'))">
+      <div class="modal-product-card" onclick="openProductModal(PRODUCTS['${category}'].find(x=>x.id==='${p.id}'))">
         <div class="modal-product-img"><img src="${p.image}" alt="${p.name}" /></div>
         <div class="modal-product-info">
           <h4>${p.name}</h4>
@@ -418,54 +418,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === e.currentTarget) closeContactModal();
   });
 });
-
-// ===== HERO SLIDER =====
-(function() {
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots = document.querySelectorAll('.hero-dot');
-  const video = document.getElementById('heroVideo');
-  let current = 0;
-
-  function goTo(idx) {
-    slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
-    current = (idx + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
-    if (video) {
-      if (current === 1) { video.currentTime = 0; video.play(); }
-      else { video.pause(); video.currentTime = 0; }
-    }
-  }
-
-  slides[0].classList.add('active');
-
-  dots.forEach(d => d.addEventListener('click', () => { resetAuto(); goTo(+d.dataset.idx); }));
-
-  // Swipe support
-  let touchX = 0;
-  const slider = document.getElementById('heroSlider');
-  slider.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  slider.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 50) { resetAuto(); goTo(dx < 0 ? current + 1 : current - 1); }
-  });
-
-  // Mouse drag support (desktop)
-  let mouseX = 0, dragging = false;
-  slider.addEventListener('mousedown', e => { dragging = true; mouseX = e.clientX; });
-  slider.addEventListener('mouseup', e => {
-    if (!dragging) return;
-    dragging = false;
-    const dx = e.clientX - mouseX;
-    if (Math.abs(dx) > 60) { resetAuto(); goTo(dx < 0 ? current + 1 : current - 1); }
-  });
-  slider.addEventListener('mouseleave', () => { dragging = false; });
-
-  // Auto-play: switch slides every 6 seconds
-  let autoTimer = setInterval(() => goTo(current + 1), 6000);
-  function resetAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => goTo(current + 1), 6000); }
-})();
 
 // ===== NAVBAR =====
 // Navbar scroll effect
