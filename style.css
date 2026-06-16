@@ -186,8 +186,9 @@ h1 .red, h2 .red {
 .navbar {
   position: fixed;
   top: 0; left: 0; right: 0;
-  z-index: 999;
-  background: transparent;
+  z-index: 9999;
+  background: rgba(0,0,0,0.92);
+  backdrop-filter: blur(20px);
   transition: all 0.3s;
 }
 .navbar.scrolled {
@@ -690,7 +691,7 @@ h1 .red, h2 .red {
   overflow: hidden;
   box-shadow: var(--shadow);
 }
-.about-img-main img { width: 100%; height: 480px; object-fit: cover; object-position: center 20%; }
+.about-img-main img { width: 100%; height: 460px; object-fit: cover; object-position: center 15%; }
 
 .about-img-secondary {
   border-radius: var(--radius-lg);
