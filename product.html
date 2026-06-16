@@ -42,8 +42,14 @@
       align-items: start;
     }
     @media (max-width: 768px) {
-      .product-layout { grid-template-columns: 1fr; gap: 32px; }
-      .product-page { padding-top: 120px; }
+      .product-layout { grid-template-columns: 1fr; gap: 24px; }
+      .product-page { padding-top: 110px; padding-bottom: 48px; }
+      .product-page-inner { padding: 0 16px; }
+      .product-gallery { position: static !important; }
+      .product-main-img-wrap { aspect-ratio: 4 / 3; }
+      .product-page-price { font-size: 28px; }
+      .product-page-name { font-size: 20px; }
+      .product-thumb { width: 56px; height: 56px; }
     }
 
     /* Gallery */
