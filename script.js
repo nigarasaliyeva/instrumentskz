@@ -329,7 +329,7 @@ function openCategoryModal(category, title) {
     grid.style.display = 'grid';
     empty.style.display = 'none';
     grid.innerHTML = products.map(p => `
-      <div class="modal-product-card" onclick="openProductModal(PRODUCTS['${category}'].find(x=>x.id==='${p.id}'))">
+      <div class="modal-product-card" onclick="openProductModal(Object.values(PRODUCTS).flat().find(x=>x.id==='${p.id}'))">
         <div class="modal-product-img"><img src="${p.image}" alt="${p.name}" /></div>
         <div class="modal-product-info">
           <h4>${p.name}</h4>
@@ -418,6 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === e.currentTarget) closeContactModal();
   });
 });
+
 
 // ===== NAVBAR =====
 // Navbar scroll effect
