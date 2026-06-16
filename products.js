@@ -3,9 +3,9 @@ const PRODUCTS = {
     {
       id: 'ratchet-nanwei-168v',
       name: 'NANWEI 16,8В Аккумуляторный трещоточный гайковёрт 3/8" (бесщёточный)',
-      price: '18 000 ₸',
-      image: 'ТРЕЩОТКА 1.jpg',
-      images: ['ТРЕЩОТКА 1.jpg','ТРЕЩОТКА 2.jpg','ТРЕЩОТКА 3.jpg'],
+      price: '28 000 ₸',
+      image: 'трещотка фотка.jpg',
+      images: ['трещотка фотка.jpg','ТРЕЩОТКА 2.jpg','ТРЕЩОТКА 3.jpg'],
       brand: 'Nanwei',
       specs: [
         { label: 'Тип двигателя', value: 'Бесщёточный (Brushless)' },
@@ -233,9 +233,9 @@ const PRODUCTS = {
     {
       id: 'hedgetrimmer-nanwei-20v',
       name: 'NANWEI 20В Аккумуляторный кусторез бесщёточный (2 аккумулятора 4.0Ач)',
-      price: '26 000 ₸',
-      image: 'КУСТОРЕЗ 1.jpg',
-      images: ['КУСТОРЕЗ 1.jpg','КУСТОРЕЗ 2.jpg','КУСТОРЕЗ 3.jpg','КУСТОРЕЗ 4.jpg','КУСТОРЕЗ 5.jpg'],
+      price: '33 000 ₸',
+      image: 'NANWEI 20В Аккумуляторный кусторез бесщёточный (2 аккумулятора 4.0Ач).jpg',
+      images: ['NANWEI 20В Аккумуляторный кусторез бесщёточный (2 аккумулятора 4.0Ач).jpg','КУСТОРЕЗ 2.jpg','КУСТОРЕЗ 3.jpg','КУСТОРЕЗ 4.jpg','КУСТОРЕЗ 5.jpg'],
       brand: 'Nanwei',
       specs: [
         { label: 'Тип двигателя', value: 'Бесщёточный (Brushless)' },
@@ -253,9 +253,9 @@ const PRODUCTS = {
     {
       id: 'chainsaw-nanwei-20v-8',
       name: 'NANWEI 20V Аккумуляторная цепная пила 8" (бесщёточная)',
-      price: '22 000 ₸',
-      image: 'ПИЛА.jpg',
-      images: ['ПИЛА.jpg','ПИЛА 2.jpg','ПИЛА 3.jpg','ПИЛА 4.jpg'],
+      price: '29 000 ₸',
+      image: 'NANWEI 20V Аккумуляторная цепная пила 8 (бесщёточная).jpg',
+      images: ['NANWEI 20V Аккумуляторная цепная пила 8 (бесщёточная).jpg','ПИЛА 2.jpg','ПИЛА 3.jpg','ПИЛА 4.jpg'],
       brand: 'Nanwei',
       specs: [
         { label: 'Тип двигателя', value: 'Бесщёточный (Brushless)' },
@@ -272,9 +272,9 @@ const PRODUCTS = {
     {
       id: 'chainsaw-nanwei-20v',
       name: 'NANWEI 20V Аккумуляторная цепная пила 10" (бесщёточная)',
-      price: '24 000 ₸',
-      image: 'INSTRUMENTSKZ.jpg',
-      images: ['INSTRUMENTSKZ.jpg','21.jpg','22.jpg','23.jpg','24.jpg'],
+      price: '32 000 ₸',
+      image: 'NANWEI 20V Аккумуляторная цепная пила 10 (бесщёточная).jpg',
+      images: ['NANWEI 20V Аккумуляторная цепная пила 10 (бесщёточная).jpg','21.jpg','22.jpg','23.jpg','24.jpg'],
       brand: 'Nanwei',
       specs: [
         { label: 'Тип двигателя', value: 'Бесщёточный (Brushless)' },
@@ -291,9 +291,9 @@ const PRODUCTS = {
     {
       id: 'truborez-nanwei-21v',
       name: 'NANWEI 21В Электрический труборез аккумуляторный',
-      price: '35 000 ₸',
-      image: 'труборез1.jpg',
-      images: ['труборез1.jpg','труборез2.jpg','труборез3.jpg','труборез4.jpg'],
+      price: '42 000 ₸',
+      image: 'NANWEI 21В Электрический труборез аккумуляторный.jpg',
+      images: ['NANWEI 21В Электрический труборез аккумуляторный.jpg','труборез2.jpg','труборез3.jpg','труборез4.jpg'],
       brand: 'Nanwei',
       specs: [
         { label: 'Тип мотора', value: 'Бесщёточный (Brushless)' },
@@ -325,9 +325,9 @@ const PRODUCTS = {
     {
       id: 'runnix-bsa21',
       name: 'Воздуходувка аккумуляторная RUNNIX BSA21',
-      price: '16 000 ₸',
-      image: 'runnix-bsa21-1.jpg',
-      images: ['runnix-bsa21-1.jpg', 'runnix-bsa21-2.jpg'],
+      price: '22 000 ₸',
+      image: 'Воздуходувка аккумуляторная RUNNIX BSA21.jpg',
+      images: ['Воздуходувка аккумуляторная RUNNIX BSA21.jpg','runnix-bsa21-2.jpg'],
       brand: 'Runnix',
       specs: [
         { label: 'Тип питания', value: 'Аккумулятор Li-Ion' },
