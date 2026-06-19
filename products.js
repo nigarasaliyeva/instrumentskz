@@ -4,8 +4,8 @@ const PRODUCTS = {
       id: 'drill-nanwei-impact-21v',
       name: 'Аккумуляторная ударная дрель-шуруповёрт NANWEI 20В (бесщёточная)',
       price: '22 000 ₸',
-      image: 'ДУДИК 423.jpg',
-      images: ['ДУДИК 423.jpg','ДУРИК 2.jpg','ДУРИК 3.jpg','ДУРИК 4.jpg','ДУРИК 5.jpg','ДУРИК 6.jpg'],
+      image: 'INSTRUMENTSKZ (3).jpg',
+      images: ['INSTRUMENTSKZ (3).jpg','АААААА.jpg','ДУРИК 2.jpg','ДУРИК 3.jpg','ДУРИК 4.jpg','ДУРИК 5.jpg','ДУРИК 6.jpg'],
       brand: 'Nanwei',
       specs: [
         { label: 'Напряжение', value: '20 В' },
