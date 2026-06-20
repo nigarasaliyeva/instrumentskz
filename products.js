@@ -361,7 +361,7 @@ const PRODUCTS = {
     }
   ],
   welding: [],
-  accessories: [
+  wrenches: [
     {
       id: 'ratchet-nanwei-168v',
       name: 'NANWEI 16,8В Аккумуляторный трещоточный гайковёрт 3/8" (бесщёточный)',
@@ -415,6 +415,8 @@ const PRODUCTS = {
       ],
       description: 'Профессиональный бесщеточный ударный гайковерт на 21V — мощный и надёжный инструмент для затяжки и откручивания болтов и гаек.'
     },
+  ],
+  accessories: [
     {
       id: 'runnix-bsa21',
       name: 'Воздуходувка аккумуляторная RUNNIX BSA21',
