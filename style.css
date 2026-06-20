@@ -104,12 +104,12 @@ h1 .red, h2 .red {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 26px;
+  height: 26px;
   background: #000;
   color: #E1E0CC;
   border-radius: 50%;
-  font-size: 16px;
+  font-size: 13px;
   transition: transform 0.3s ease;
 }
 .btn-primary:hover::after { transform: scale(1.15) rotate(-45deg); }
