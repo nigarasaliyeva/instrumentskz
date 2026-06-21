@@ -148,6 +148,13 @@
       position: absolute; bottom: -16px; left: 0; right: 0; text-align: center;
       font-size: 9px; color: #d42b2b; white-space: nowrap;
     }
+    .img-thumb-delete {
+      position: absolute; top: -6px; right: -6px; width: 18px; height: 18px;
+      background: #d42b2b; color: #fff; border: none; border-radius: 50%;
+      font-size: 11px; cursor: pointer; display: none; align-items: center;
+      justify-content: center; line-height: 1; padding: 0;
+    }
+    .img-thumb-wrap:hover .img-thumb-delete { display: flex; }
     .image-preview-row { margin-bottom: 24px; }
 
     /* SPECS */
@@ -493,6 +500,8 @@
           src="${img}" title="Нажми — сделать главным"
           onclick="setMainImage('${catKey}', ${idx}, '${img.replace(/'/g,"\\'")}', this)"
           onerror="this.style.opacity='0.2'" />
+        <button class="img-thumb-delete" title="Удалить фото"
+          onclick="event.stopPropagation();deletePhoto('${catKey}',${idx},'${img.replace(/'/g,"\\'")}')">✕</button>
         ${img === p.image ? '<div class="img-thumb-label">Главное</div>' : ''}
       </div>
     `).join('');
@@ -804,6 +813,34 @@
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
+  }
+
+  function deletePhoto(catKey, idx, imgName) {
+    const p = editedProducts[catKey][idx];
+    if (!confirm(`Удалить фото "${imgName}" из галереи товара?\n\n(Файл останется на сервере, удалится только из списка фотографий)`)) return;
+    p.images = (p.images || []).filter(i => i !== imgName);
+    if (p.image === imgName) {
+      p.image = p.images[0] || '';
+      const imgInput = document.querySelector(`#card-${catKey}-${idx} input[placeholder="photo.jpg"]`);
+      if (imgInput) imgInput.value = p.image;
+    }
+    markModified(catKey, idx);
+    const container = document.getElementById(`thumbs-${catKey}-${idx}`);
+    if (container) {
+      const images = p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
+      container.innerHTML = images.map(img => `
+        <div class="img-thumb-wrap">
+          <img class="img-thumb-small ${img === p.image ? 'main-img' : ''}"
+            src="${img}" title="Нажми — сделать главным"
+            onclick="setMainImage('${catKey}',${idx},'${img.replace(/'/g,"\\'")}',this)"
+            onerror="this.style.opacity='0.2'" />
+          <button class="img-thumb-delete" title="Удалить фото"
+            onclick="event.stopPropagation();deletePhoto('${catKey}',${idx},'${img.replace(/'/g,"\\'")}')">✕</button>
+          ${img === p.image ? '<div class="img-thumb-label">Главное</div>' : ''}
+        </div>
+      `).join('');
+    }
+    showToast('🗑 Фото удалено из галереи. Нажми «Сохранить на сайт»', '');
   }
 
   function addThumb(catKey, idx, fileName, fileObj) {
