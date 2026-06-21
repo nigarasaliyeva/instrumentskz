@@ -9,10 +9,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Almarai', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; }
 
-    /* LOGIN */
     #loginScreen {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-height: 100vh; gap: 16px;
+      min-height: 100vh;
     }
     .login-box {
       background: #111; border: 1px solid #222; border-radius: 20px;
@@ -34,23 +33,35 @@
     .btn-red:hover { background: #b52222; }
     .login-error { color: #d42b2b; font-size: 13px; margin-top: 8px; display: none; }
 
-    /* ADMIN PANEL */
     #adminPanel { display: none; }
 
     .admin-header {
       background: #111; border-bottom: 1px solid #1e1e1e;
       padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100;
+      position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px;
     }
     .admin-logo { font-size: 18px; font-weight: 800; }
     .admin-logo span { color: #d42b2b; }
-    .admin-header-right { display: flex; gap: 12px; align-items: center; }
+    .admin-header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
     .btn-sm {
       background: #1a1a1a; border: 1px solid #333; color: #aaa;
       padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer;
-      font-family: inherit; transition: all 0.2s;
+      font-family: inherit; transition: all 0.2s; white-space: nowrap;
     }
     .btn-sm:hover { color: #fff; border-color: #555; }
+    .btn-danger-sm {
+      background: rgba(212,43,43,0.1); border: 1px solid rgba(212,43,43,0.3); color: #d42b2b;
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+      font-family: inherit; transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-danger-sm:hover { background: #d42b2b; color: #fff; }
+    .btn-green-sm {
+      background: rgba(76,175,80,0.1); border: 1px solid rgba(76,175,80,0.3); color: #4CAF50;
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; cursor: pointer;
+      font-family: inherit; transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-green-sm:hover { background: #4CAF50; color: #fff; }
     .btn-save-all {
       background: #d42b2b; color: #fff; border: none;
       padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 700;
@@ -62,7 +73,6 @@
 
     .admin-body { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
 
-    /* TOKEN SETUP */
     .token-section {
       background: #111; border: 1px solid #2a2a2a; border-radius: 16px;
       padding: 24px; margin-bottom: 28px;
@@ -79,51 +89,111 @@
     .token-status.ok { color: #4CAF50; }
     .token-status.err { color: #d42b2b; }
 
-    /* CATEGORY */
     .cat-section { margin-bottom: 36px; }
-    .cat-title {
-      font-size: 13px; font-weight: 700; color: #d42b2b; text-transform: uppercase;
-      letter-spacing: 1px; margin-bottom: 14px; padding-bottom: 10px;
-      border-bottom: 1px solid #1e1e1e;
+    .cat-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #1e1e1e;
     }
+    .cat-title { font-size: 13px; font-weight: 700; color: #d42b2b; text-transform: uppercase; letter-spacing: 1px; }
     .cat-count { color: #444; font-weight: 400; margin-left: 8px; text-transform: none; letter-spacing: 0; }
 
     /* PRODUCT CARD */
     .product-card {
       background: #111; border: 1px solid #1e1e1e; border-radius: 14px;
-      padding: 16px; margin-bottom: 10px; display: flex; gap: 16px; align-items: flex-start;
-      transition: border-color 0.2s;
+      margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s;
     }
-    .product-card.modified { border-color: #d42b2b44; background: #1a0a0a; }
+    .product-card.modified { border-color: rgba(212,43,43,0.4); }
+    .product-card-header {
+      padding: 14px 16px; display: flex; gap: 14px; align-items: center; cursor: pointer;
+      user-select: none;
+    }
+    .product-card-header:hover { background: rgba(255,255,255,0.02); }
     .product-thumb {
-      width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
+      width: 56px; height: 56px; border-radius: 8px; object-fit: cover;
       background: #1a1a1a; flex-shrink: 0;
     }
-    .product-fields { flex: 1; display: flex; flex-direction: column; gap: 10px; }
-    .field-row { display: flex; gap: 10px; }
+    .product-header-info { flex: 1; min-width: 0; }
+    .product-header-name { font-size: 13px; color: #ddd; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .product-header-price { font-size: 13px; color: #d42b2b; font-weight: 700; margin-top: 3px; }
+    .product-expand-icon { color: #444; font-size: 18px; flex-shrink: 0; transition: transform 0.2s; }
+    .product-card.open .product-expand-icon { transform: rotate(180deg); }
+
+    .product-card-body { display: none; padding: 0 16px 16px; border-top: 1px solid #1a1a1a; }
+    .product-card.open .product-card-body { display: block; }
+
+    .field-section { margin-top: 14px; }
+    .field-section-title { font-size: 11px; color: #555; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+
+    .field-row { display: flex; gap: 10px; margin-bottom: 10px; }
     .field-group { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .field-group label { font-size: 11px; color: #555; font-weight: 600; text-transform: uppercase; }
-    .field-group input {
+    .field-group input, .field-group textarea, .field-group select {
       background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
       padding: 9px 12px; color: #fff; font-size: 13px; font-family: inherit; outline: none;
       transition: border-color 0.2s;
     }
-    .field-group input:focus { border-color: #d42b2b; }
+    .field-group input:focus, .field-group textarea:focus, .field-group select:focus { border-color: #d42b2b; }
+    .field-group textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
     .field-group.price-field { max-width: 160px; }
-    .product-id { font-size: 11px; color: #333; margin-top: 2px; }
+
+    /* IMAGE SECTION */
+    .image-preview-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .img-thumb-wrap { position: relative; }
+    .img-thumb-small {
+      width: 60px; height: 60px; border-radius: 8px; object-fit: cover;
+      background: #1a1a1a; border: 2px solid transparent; cursor: pointer;
+    }
+    .img-thumb-small.main-img { border-color: #d42b2b; }
+    .img-thumb-label {
+      position: absolute; bottom: -16px; left: 0; right: 0; text-align: center;
+      font-size: 9px; color: #d42b2b; white-space: nowrap;
+    }
+    .image-preview-row { margin-bottom: 24px; }
+
+    /* SPECS */
+    .spec-row {
+      display: flex; gap: 8px; align-items: center; margin-bottom: 6px;
+    }
+    .spec-row input {
+      background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px;
+      padding: 7px 10px; color: #fff; font-size: 12px; font-family: inherit; outline: none;
+      flex: 1;
+    }
+    .spec-row input:focus { border-color: #d42b2b; }
+    .spec-row input.spec-label { max-width: 160px; color: #888; }
+    .btn-remove-spec {
+      background: none; border: none; color: #444; cursor: pointer; font-size: 16px;
+      padding: 4px; line-height: 1; transition: color 0.2s; flex-shrink: 0;
+    }
+    .btn-remove-spec:hover { color: #d42b2b; }
+    .btn-add-spec {
+      background: #1a1a1a; border: 1px dashed #333; color: #666;
+      padding: 7px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
+      font-family: inherit; transition: all 0.2s; margin-top: 4px;
+    }
+    .btn-add-spec:hover { border-color: #d42b2b; color: #d42b2b; }
+
+    .card-actions { display: flex; justify-content: flex-end; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1a1a1a; }
+
+    /* ADD PRODUCT FORM */
+    .add-product-btn {
+      width: 100%; background: transparent; border: 1px dashed #2a2a2a; color: #555;
+      padding: 14px; border-radius: 14px; font-size: 13px; cursor: pointer;
+      font-family: inherit; transition: all 0.2s; margin-top: 4px;
+    }
+    .add-product-btn:hover { border-color: #d42b2b; color: #d42b2b; }
 
     /* TOAST */
     .toast {
       position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
       background: #1e1e1e; color: #fff; padding: 14px 24px; border-radius: 12px;
       font-size: 14px; font-weight: 600; z-index: 999; transition: transform 0.3s ease;
-      border: 1px solid #333; white-space: nowrap;
+      border: 1px solid #333;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .toast.success { border-color: #4CAF50; color: #4CAF50; }
     .toast.error { border-color: #d42b2b; color: #d42b2b; }
 
-    /* SPINNER */
     .spinner {
       width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
       border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none;
@@ -135,13 +205,11 @@
     @media (max-width: 600px) {
       .field-row { flex-direction: column; }
       .field-group.price-field { max-width: 100%; }
-      .admin-header { flex-wrap: wrap; gap: 10px; }
     }
   </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-box">
     <h1>🔐 Вход</h1>
@@ -152,7 +220,6 @@
   </div>
 </div>
 
-<!-- ADMIN PANEL -->
 <div id="adminPanel">
   <header class="admin-header">
     <div class="admin-logo">INSTRUMENTS<span>KZ</span> &nbsp;Admin</div>
@@ -166,22 +233,17 @@
   </header>
 
   <div class="admin-body">
-
-    <!-- GitHub Token -->
     <div class="token-section" id="tokenSection">
       <h3>⚙️ Настройка GitHub</h3>
-      <p>Вставь GitHub Personal Access Token — он нужен для сохранения изменений на сайт.<br>
-      Получить: github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token → выбери "repo" → Generate.</p>
+      <p>Вставь GitHub Personal Access Token для сохранения изменений на сайт.<br>
+      github.com → аватар → Settings → Developer settings → Tokens (classic) → Generate new token → выбери "repo".</p>
       <div class="token-row">
         <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
         <button class="btn-sm" onclick="saveToken()" style="white-space:nowrap">Сохранить токен</button>
       </div>
       <div class="token-status" id="tokenStatus"></div>
     </div>
-
-    <!-- Products -->
     <div id="productList"></div>
-
   </div>
 </div>
 
@@ -206,7 +268,6 @@
     welding: 'Сварочное оборудование',
   };
 
-  // Deep copy to track changes
   let editedProducts = JSON.parse(JSON.stringify(PRODUCTS));
 
   function login() {
@@ -233,22 +294,26 @@
     if (!t) return;
     localStorage.setItem('ikz_gh_token', t);
     document.getElementById('tokenInput').value = '';
-    showTokenStatus('✅ Токен сохранён', 'ok');
-  }
-
-  function showTokenStatus(msg, cls) {
-    const el = document.getElementById('tokenStatus');
-    el.textContent = msg;
-    el.className = 'token-status ' + cls;
-    setTimeout(() => el.textContent = '', 3000);
+    document.getElementById('tokenStatus').textContent = '✅ Токен сохранён';
+    document.getElementById('tokenStatus').className = 'token-status ok';
+    setTimeout(() => document.getElementById('tokenStatus').textContent = '', 3000);
   }
 
   function initAdmin() {
-    const token = localStorage.getItem('ikz_gh_token');
-    if (token) {
+    if (localStorage.getItem('ikz_gh_token')) {
       document.getElementById('tokenSection').style.display = 'none';
     }
     renderProducts();
+  }
+
+  function markModified(catKey, idx) {
+    const card = document.getElementById(`card-${catKey}-${idx}`);
+    if (card) card.classList.add('modified');
+  }
+
+  function toggleCard(catKey, idx) {
+    const card = document.getElementById(`card-${catKey}-${idx}`);
+    if (card) card.classList.toggle('open');
   }
 
   function renderProducts() {
@@ -256,51 +321,233 @@
     container.innerHTML = '';
 
     Object.entries(editedProducts).forEach(([catKey, products]) => {
-      if (!products || products.length === 0) return;
+      if (!products) return;
       const label = CATEGORY_LABELS[catKey] || catKey;
 
       const section = document.createElement('div');
       section.className = 'cat-section';
-      section.innerHTML = `<div class="cat-title">${label} <span class="cat-count">${products.length} товаров</span></div>`;
+      section.id = `cat-${catKey}`;
 
-      products.forEach((product, idx) => {
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        card.id = `card-${catKey}-${idx}`;
-
-        card.innerHTML = `
-          <img class="product-thumb" src="${product.image || ''}" alt="" onerror="this.style.background='#222';this.src=''" />
-          <div class="product-fields">
-            <div class="field-row">
-              <div class="field-group">
-                <label>Название</label>
-                <input type="text" value="${escHtml(product.name || '')}"
-                  onchange="updateField('${catKey}', ${idx}, 'name', this.value)" />
-              </div>
-              <div class="field-group price-field">
-                <label>Цена</label>
-                <input type="text" value="${escHtml(product.price || '')}"
-                  onchange="updateField('${catKey}', ${idx}, 'price', this.value)" />
-              </div>
-            </div>
-            <div class="product-id">ID: ${product.id}</div>
-          </div>
-        `;
-        section.appendChild(card);
-      });
-
+      section.innerHTML = `
+        <div class="cat-header">
+          <div class="cat-title">${label} <span class="cat-count">${products.length} товаров</span></div>
+        </div>
+        <div id="products-${catKey}"></div>
+        <button class="add-product-btn" onclick="addProduct('${catKey}')">+ Добавить товар в «${label}»</button>
+      `;
       container.appendChild(section);
+      products.forEach((p, idx) => renderProductCard(catKey, idx));
     });
   }
 
+  function renderProductCard(catKey, idx) {
+    const products = editedProducts[catKey];
+    if (idx >= products.length) return;
+    const p = products[idx];
+    const container = document.getElementById(`products-${catKey}`);
+
+    let existing = document.getElementById(`card-${catKey}-${idx}`);
+    const isOpen = existing && existing.classList.contains('open');
+    const isModified = existing && existing.classList.contains('modified');
+
+    const card = document.createElement('div');
+    card.className = 'product-card' + (isOpen ? ' open' : '') + (isModified ? ' modified' : '');
+    card.id = `card-${catKey}-${idx}`;
+
+    // images thumbnails
+    const images = p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
+    const thumbsHtml = images.map(img => `
+      <div class="img-thumb-wrap">
+        <img class="img-thumb-small ${img === p.image ? 'main-img' : ''}"
+          src="${img}" title="Нажми — сделать главным"
+          onclick="setMainImage('${catKey}', ${idx}, '${img.replace(/'/g,"\\'")}', this)"
+          onerror="this.style.opacity='0.2'" />
+        ${img === p.image ? '<div class="img-thumb-label">Главное</div>' : ''}
+      </div>
+    `).join('');
+
+    // specs rows
+    const specs = p.specs || [];
+    const specsHtml = specs.map((s, si) => `
+      <div class="spec-row" id="spec-${catKey}-${idx}-${si}">
+        <input class="spec-label" type="text" value="${escHtml(s.label)}"
+          placeholder="Характеристика"
+          onchange="updateSpec('${catKey}',${idx},${si},'label',this.value)" />
+        <input type="text" value="${escHtml(s.value)}"
+          placeholder="Значение"
+          onchange="updateSpec('${catKey}',${idx},${si},'value',this.value)" />
+        <button class="btn-remove-spec" onclick="removeSpec('${catKey}',${idx},${si})" title="Удалить">✕</button>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="product-card-header" onclick="toggleCard('${catKey}',${idx})">
+        <img class="product-thumb" src="${p.image || ''}" onerror="this.style.opacity='0.3'" />
+        <div class="product-header-info">
+          <div class="product-header-name">${escHtml(p.name || '—')}</div>
+          <div class="product-header-price">${escHtml(p.price || '')}</div>
+        </div>
+        <div class="product-expand-icon">▾</div>
+      </div>
+      <div class="product-card-body">
+
+        <div class="field-section">
+          <div class="field-section-title">Основное</div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Название</label>
+              <input type="text" value="${escHtml(p.name || '')}"
+                oninput="updateField('${catKey}',${idx},'name',this.value);updateCardHeader('${catKey}',${idx})" />
+            </div>
+            <div class="field-group price-field">
+              <label>Цена</label>
+              <input type="text" value="${escHtml(p.price || '')}"
+                oninput="updateField('${catKey}',${idx},'price',this.value);updateCardHeader('${catKey}',${idx})" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-section">
+          <div class="field-section-title">Главное фото (имя файла)</div>
+          <div class="field-row">
+            <div class="field-group">
+              <input type="text" value="${escHtml(p.image || '')}"
+                placeholder="photo.jpg"
+                oninput="updateField('${catKey}',${idx},'image',this.value)" />
+            </div>
+          </div>
+          <div class="image-preview-row">${thumbsHtml}</div>
+        </div>
+
+        <div class="field-section">
+          <div class="field-section-title">Описание</div>
+          <div class="field-group">
+            <textarea oninput="updateField('${catKey}',${idx},'description',this.value)">${escHtml(p.description || '')}</textarea>
+          </div>
+        </div>
+
+        <div class="field-section">
+          <div class="field-section-title">Характеристики</div>
+          <div id="specs-${catKey}-${idx}">${specsHtml}</div>
+          <button class="btn-add-spec" onclick="addSpec('${catKey}',${idx})">+ Добавить характеристику</button>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-danger-sm" onclick="deleteProduct('${catKey}',${idx})">🗑 Удалить товар</button>
+        </div>
+      </div>
+    `;
+
+    if (existing) {
+      container.replaceChild(card, existing);
+    } else {
+      container.appendChild(card);
+    }
+  }
+
   function escHtml(str) {
-    return String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
   function updateField(catKey, idx, field, value) {
     editedProducts[catKey][idx][field] = value;
+    markModified(catKey, idx);
+  }
+
+  function updateCardHeader(catKey, idx) {
+    const p = editedProducts[catKey][idx];
     const card = document.getElementById(`card-${catKey}-${idx}`);
-    if (card) card.classList.add('modified');
+    if (!card) return;
+    const nameEl = card.querySelector('.product-header-name');
+    const priceEl = card.querySelector('.product-header-price');
+    if (nameEl) nameEl.textContent = p.name || '—';
+    if (priceEl) priceEl.textContent = p.price || '';
+  }
+
+  function setMainImage(catKey, idx, imgName, el) {
+    editedProducts[catKey][idx].image = imgName;
+    markModified(catKey, idx);
+    // Update thumb highlights
+    const card = document.getElementById(`card-${catKey}-${idx}`);
+    card.querySelectorAll('.img-thumb-small').forEach(t => t.classList.remove('main-img'));
+    el.classList.add('main-img');
+    // Update image input field
+    const inputs = card.querySelectorAll('.product-card-body input[type="text"]');
+    // find the image input (first in image section)
+    const imgInput = card.querySelector('.field-section input[placeholder="photo.jpg"]');
+    if (imgInput) imgInput.value = imgName;
+    // update thumb in header
+    const headerThumb = card.querySelector('.product-thumb');
+    if (headerThumb) headerThumb.src = imgName;
+  }
+
+  function updateSpec(catKey, idx, si, field, value) {
+    if (!editedProducts[catKey][idx].specs) editedProducts[catKey][idx].specs = [];
+    editedProducts[catKey][idx].specs[si][field] = value;
+    markModified(catKey, idx);
+  }
+
+  function addSpec(catKey, idx) {
+    if (!editedProducts[catKey][idx].specs) editedProducts[catKey][idx].specs = [];
+    editedProducts[catKey][idx].specs.push({ label: '', value: '' });
+    markModified(catKey, idx);
+    const si = editedProducts[catKey][idx].specs.length - 1;
+    const container = document.getElementById(`specs-${catKey}-${idx}`);
+    const row = document.createElement('div');
+    row.className = 'spec-row';
+    row.id = `spec-${catKey}-${idx}-${si}`;
+    row.innerHTML = `
+      <input class="spec-label" type="text" placeholder="Характеристика"
+        onchange="updateSpec('${catKey}',${idx},${si},'label',this.value)" />
+      <input type="text" placeholder="Значение"
+        onchange="updateSpec('${catKey}',${idx},${si},'value',this.value)" />
+      <button class="btn-remove-spec" onclick="removeSpec('${catKey}',${idx},${si})">✕</button>
+    `;
+    container.appendChild(row);
+    row.querySelector('input').focus();
+  }
+
+  function removeSpec(catKey, idx, si) {
+    editedProducts[catKey][idx].specs.splice(si, 1);
+    markModified(catKey, idx);
+    renderProductCard(catKey, idx);
+  }
+
+  function deleteProduct(catKey, idx) {
+    const p = editedProducts[catKey][idx];
+    if (!confirm(`Удалить "${p.name}"?\n\nЭто действие нельзя отменить без нажатия "Сохранить на сайт".`)) return;
+    editedProducts[catKey].splice(idx, 1);
+    // Re-render whole category
+    const container = document.getElementById(`products-${catKey}`);
+    container.innerHTML = '';
+    editedProducts[catKey].forEach((_, i) => renderProductCard(catKey, i));
+    updateCatCount(catKey);
+    showToast('🗑 Товар удалён. Нажми «Сохранить на сайт»', '');
+  }
+
+  function addProduct(catKey) {
+    const id = 'product-' + Date.now();
+    const newProduct = {
+      id, name: 'Новый товар', price: '0 ₸', image: '', images: [],
+      brand: 'Nanwei', specs: [], description: ''
+    };
+    editedProducts[catKey].push(newProduct);
+    const idx = editedProducts[catKey].length - 1;
+    renderProductCard(catKey, idx);
+    updateCatCount(catKey);
+    // Open the new card
+    setTimeout(() => {
+      const card = document.getElementById(`card-${catKey}-${idx}`);
+      if (card) { card.classList.add('open'); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }, 50);
+    showToast('✅ Товар добавлен — заполни данные и сохрани', '');
+  }
+
+  function updateCatCount(catKey) {
+    const section = document.getElementById(`cat-${catKey}`);
+    if (!section) return;
+    const countEl = section.querySelector('.cat-count');
+    if (countEl) countEl.textContent = editedProducts[catKey].length + ' товаров';
   }
 
   async function saveToGitHub() {
@@ -310,58 +557,33 @@
       document.getElementById('tokenSection').style.display = 'block';
       return;
     }
-
     const btn = document.getElementById('saveBtn');
     btn.disabled = true;
     btn.classList.add('saving');
-
     try {
-      // Get current file SHA
       const headers = {
         'Authorization': `token ${token}`,
         'Accept': 'application/vnd.github.v3+json',
       };
-
       const getRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}?ref=${GITHUB_BRANCH}`, { headers });
-      if (!getRes.ok) throw new Error('Не удалось получить файл с GitHub. Проверь токен.');
+      if (!getRes.ok) throw new Error('Ошибка GitHub. Проверь токен.');
       const fileData = await getRes.json();
-      const sha = fileData.sha;
-
-      // Generate new products.js content
-      const newContent = generateProductsJS(editedProducts);
+      const newContent = 'const PRODUCTS = ' + JSON.stringify(editedProducts, null, 2) + ';';
       const encoded = btoa(unescape(encodeURIComponent(newContent)));
-
-      // Push update
       const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`, {
         method: 'PUT',
         headers: { ...headers, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: 'Admin panel: update products',
-          content: encoded,
-          sha: sha,
-          branch: GITHUB_BRANCH,
-        }),
+        body: JSON.stringify({ message: 'Admin: update products', content: encoded, sha: fileData.sha, branch: GITHUB_BRANCH }),
       });
-
-      if (!putRes.ok) {
-        const err = await putRes.json();
-        throw new Error(err.message || 'Ошибка сохранения');
-      }
-
-      // Remove modified highlights
+      if (!putRes.ok) { const e = await putRes.json(); throw new Error(e.message || 'Ошибка'); }
       document.querySelectorAll('.product-card.modified').forEach(c => c.classList.remove('modified'));
       showToast('✅ Сохранено! Сайт обновится через ~1 мин', 'success');
-
     } catch (e) {
       showToast('❌ ' + e.message, 'error');
     } finally {
       btn.disabled = false;
       btn.classList.remove('saving');
     }
-  }
-
-  function generateProductsJS(products) {
-    return 'const PRODUCTS = ' + JSON.stringify(products, null, 2) + ';';
   }
 
   function showToast(msg, type = '') {
