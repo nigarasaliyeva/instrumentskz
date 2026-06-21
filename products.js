@@ -466,10 +466,10 @@ const PRODUCTS = {
     {
       "id": "sprayer-runnix-48v",
       "name": "Аккумуляторный краскопульт RUNNIX 48V (2 акб, кейс, бак 800 мл)",
-      "price": "22 000 ₸",
-      "image": "краскопульт.jpg",
+      "price": "20 000 ₸",
+      "image": "INSTRUMENTSKZ (18).jpg",
       "images": [
-        "краскопульт.jpg"
+        "INSTRUMENTSKZ (18).jpg"
       ],
       "brand": "Runnix",
       "specs": [
