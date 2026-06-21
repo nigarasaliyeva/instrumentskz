@@ -173,7 +173,19 @@
     }
     .btn-add-spec:hover { border-color: #d42b2b; color: #d42b2b; }
 
-    .card-actions { display: flex; justify-content: flex-end; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1a1a1a; }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid #1a1a1a; }
+
+    /* UPLOAD */
+    .upload-zone {
+      border: 2px dashed #2a2a2a; border-radius: 10px; padding: 16px;
+      text-align: center; cursor: pointer; transition: all 0.2s; position: relative;
+      margin-bottom: 10px;
+    }
+    .upload-zone:hover, .upload-zone.drag { border-color: #d42b2b; background: rgba(212,43,43,0.05); }
+    .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .upload-zone p { color: #555; font-size: 12px; pointer-events: none; }
+    .upload-zone p span { color: #d42b2b; }
+    .upload-progress { font-size: 12px; color: #4CAF50; margin-top: 6px; display: none; }
 
     /* ADD PRODUCT FORM */
     .add-product-btn {
@@ -408,15 +420,25 @@
         </div>
 
         <div class="field-section">
-          <div class="field-section-title">Главное фото (имя файла)</div>
+          <div class="field-section-title">Фотографии</div>
+          <div class="upload-zone" id="upload-zone-${catKey}-${idx}"
+            ondragover="event.preventDefault();this.classList.add('drag')"
+            ondragleave="this.classList.remove('drag')"
+            ondrop="handleDrop(event,'${catKey}',${idx})">
+            <input type="file" accept="image/*" multiple
+              onchange="uploadPhotos(this.files,'${catKey}',${idx})" />
+            <p>📷 Перетащи фото сюда или <span>нажми для выбора</span></p>
+          </div>
+          <div class="upload-progress" id="upload-progress-${catKey}-${idx}"></div>
+          <div class="image-preview-row" id="thumbs-${catKey}-${idx}">${thumbsHtml}</div>
           <div class="field-row">
             <div class="field-group">
-              <input type="text" value="${escHtml(p.image || '')}"
+              <label>Имя главного фото</label>
+              <input type="text" id="img-input-${catKey}-${idx}" value="${escHtml(p.image || '')}"
                 placeholder="photo.jpg"
                 oninput="updateField('${catKey}',${idx},'image',this.value)" />
             </div>
           </div>
-          <div class="image-preview-row">${thumbsHtml}</div>
         </div>
 
         <div class="field-section">
@@ -584,6 +606,103 @@
       btn.disabled = false;
       btn.classList.remove('saving');
     }
+  }
+
+  function handleDrop(event, catKey, idx) {
+    event.preventDefault();
+    document.getElementById(`upload-zone-${catKey}-${idx}`).classList.remove('drag');
+    uploadPhotos(event.dataTransfer.files, catKey, idx);
+  }
+
+  async function uploadPhotos(files, catKey, idx) {
+    const token = localStorage.getItem('ikz_gh_token');
+    if (!token) {
+      showToast('❌ Сначала добавь GitHub токен', 'error');
+      document.getElementById('tokenSection').style.display = 'block';
+      return;
+    }
+
+    const progressEl = document.getElementById(`upload-progress-${catKey}-${idx}`);
+    progressEl.style.display = 'block';
+
+    const headers = {
+      'Authorization': `token ${token}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json',
+    };
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      progressEl.textContent = `⏳ Загружаю ${file.name}... (${i+1}/${files.length})`;
+
+      try {
+        const base64 = await fileToBase64(file);
+
+        // Check if file already exists (to get SHA)
+        let sha = null;
+        const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${encodeURIComponent(file.name)}?ref=${GITHUB_BRANCH}`, { headers });
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          sha = existing.sha;
+        }
+
+        const body = { message: `Upload photo: ${file.name}`, content: base64, branch: GITHUB_BRANCH };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${encodeURIComponent(file.name)}`, {
+          method: 'PUT', headers, body: JSON.stringify(body),
+        });
+
+        if (!putRes.ok) throw new Error('Ошибка загрузки');
+
+        // Add to product images array
+        const p = editedProducts[catKey][idx];
+        if (!p.images) p.images = [];
+        if (!p.images.includes(file.name)) p.images.push(file.name);
+        // Set as main if no image yet
+        if (!p.image) {
+          p.image = file.name;
+          document.getElementById(`img-input-${catKey}-${idx}`).value = file.name;
+        }
+        markModified(catKey, idx);
+
+        // Add thumb
+        addThumb(catKey, idx, file.name, file);
+
+      } catch (e) {
+        showToast(`❌ Ошибка: ${file.name}`, 'error');
+      }
+    }
+
+    progressEl.textContent = `✅ Все фото загружены!`;
+    setTimeout(() => { progressEl.style.display = 'none'; }, 3000);
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function addThumb(catKey, idx, fileName, fileObj) {
+    const container = document.getElementById(`thumbs-${catKey}-${idx}`);
+    if (!container) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'img-thumb-wrap';
+    const img = document.createElement('img');
+    img.className = 'img-thumb-small';
+    img.title = 'Нажми — сделать главным';
+    img.onclick = () => setMainImage(catKey, idx, fileName, img);
+    if (fileObj) {
+      img.src = URL.createObjectURL(fileObj);
+    } else {
+      img.src = fileName;
+    }
+    wrap.appendChild(img);
+    container.appendChild(wrap);
   }
 
   function showToast(msg, type = '') {
