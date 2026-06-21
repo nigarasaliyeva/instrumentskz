@@ -214,6 +214,30 @@
     .saving .spinner { display: block; }
     .saving .save-text { display: none; }
 
+    /* TABS */
+    .admin-tabs { display: flex; gap: 4px; background: #0a0a0a; padding: 0 24px; border-bottom: 1px solid #1e1e1e; }
+    .admin-tab-btn {
+      background: none; border: none; color: #555; padding: 14px 20px; font-size: 14px;
+      font-weight: 700; cursor: pointer; font-family: inherit; border-bottom: 2px solid transparent;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .admin-tab-btn.active { color: #fff; border-bottom-color: #d42b2b; }
+    .admin-tab-btn:hover { color: #aaa; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* CONTENT EDITOR */
+    .content-section { background: #111; border: 1px solid #1e1e1e; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .content-section-title { font-size: 12px; font-weight: 700; color: #d42b2b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .content-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .content-field label { font-size: 11px; color: #555; font-weight: 600; text-transform: uppercase; }
+    .content-field input, .content-field textarea {
+      background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
+      padding: 9px 12px; color: #fff; font-size: 13px; font-family: inherit; outline: none;
+    }
+    .content-field input:focus, .content-field textarea:focus { border-color: #d42b2b; }
+    .content-field textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+
     @media (max-width: 600px) {
       .field-row { flex-direction: column; }
       .field-group.price-field { max-width: 100%; }
@@ -237,12 +261,16 @@
     <div class="admin-logo">INSTRUMENTS<span>KZ</span> &nbsp;Admin</div>
     <div class="admin-header-right">
       <button class="btn-sm" onclick="logout()">Выйти</button>
-      <button class="btn-save-all" id="saveBtn" onclick="saveToGitHub()">
+      <button class="btn-save-all" id="saveBtn" onclick="saveActive()">
         <div class="spinner"></div>
         <span class="save-text">💾 Сохранить на сайт</span>
       </button>
     </div>
   </header>
+  <div class="admin-tabs">
+    <button class="admin-tab-btn active" onclick="switchTab('products')">📦 Товары</button>
+    <button class="admin-tab-btn" onclick="switchTab('content')">✏️ Контент сайта</button>
+  </div>
 
   <div class="admin-body">
     <div class="token-section" id="tokenSection">
@@ -255,12 +283,102 @@
       </div>
       <div class="token-status" id="tokenStatus"></div>
     </div>
-    <div id="productList"></div>
+
+    <!-- TAB: PRODUCTS -->
+    <div class="tab-pane active" id="tab-products">
+      <div id="productList"></div>
+    </div>
+
+    <!-- TAB: CONTENT -->
+    <div class="tab-pane" id="tab-content">
+
+      <div class="content-section">
+        <div class="content-section-title">🏠 Главный экран (Hero)</div>
+        <div class="content-field">
+          <label>Заголовок строка 1</label>
+          <input type="text" id="c_hero_title1" />
+        </div>
+        <div class="content-field">
+          <label>Заголовок строка 2 (красная)</label>
+          <input type="text" id="c_hero_title2" />
+        </div>
+        <div class="content-field">
+          <label>Подзаголовок</label>
+          <textarea id="c_hero_sub"></textarea>
+        </div>
+        <div class="content-field">
+          <label>Бейджик (адрес вверху)</label>
+          <input type="text" id="c_hero_badge" />
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="content-section-title">📞 Контакты</div>
+        <div class="content-field">
+          <label>Номер телефона (отображение)</label>
+          <input type="text" id="c_phone_display" placeholder="+7 707 051 4033" />
+        </div>
+        <div class="content-field">
+          <label>Номер WhatsApp (только цифры)</label>
+          <input type="text" id="c_whatsapp_number" placeholder="77070514033" />
+        </div>
+        <div class="content-field">
+          <label>Адрес (заголовок)</label>
+          <input type="text" id="c_contact_addr_title" />
+        </div>
+        <div class="content-field">
+          <label>Адрес (подпись)</label>
+          <input type="text" id="c_contact_addr_sub" />
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="content-section-title">🏪 О нас</div>
+        <div class="content-field">
+          <label>Абзац 1</label>
+          <textarea id="c_about_p1"></textarea>
+        </div>
+        <div class="content-field">
+          <label>Абзац 2</label>
+          <textarea id="c_about_p2"></textarea>
+        </div>
+      </div>
+
+      <div class="content-section">
+        <div class="content-section-title">⭐ Преимущества</div>
+        <div class="content-field"><label>Заголовок 1</label><input type="text" id="c_adv1_title" /></div>
+        <div class="content-field"><label>Текст 1</label><textarea id="c_adv1_text"></textarea></div>
+        <div class="content-field"><label>Заголовок 2</label><input type="text" id="c_adv2_title" /></div>
+        <div class="content-field"><label>Текст 2</label><textarea id="c_adv2_text"></textarea></div>
+        <div class="content-field"><label>Заголовок 3</label><input type="text" id="c_adv3_title" /></div>
+        <div class="content-field"><label>Текст 3</label><textarea id="c_adv3_text"></textarea></div>
+        <div class="content-field"><label>Заголовок 4</label><input type="text" id="c_adv4_title" /></div>
+        <div class="content-field"><label>Текст 4</label><textarea id="c_adv4_text"></textarea></div>
+        <div class="content-field"><label>Заголовок 5</label><input type="text" id="c_adv5_title" /></div>
+        <div class="content-field"><label>Текст 5</label><textarea id="c_adv5_text"></textarea></div>
+        <div class="content-field"><label>Заголовок 6</label><input type="text" id="c_adv6_title" /></div>
+        <div class="content-field"><label>Текст 6</label><textarea id="c_adv6_text"></textarea></div>
+      </div>
+
+      <div class="content-section">
+        <div class="content-section-title">💬 Отзывы</div>
+        <div class="content-field"><label>Отзыв 1</label><textarea id="c_review1_text"></textarea></div>
+        <div class="content-field"><label>Отзыв 2</label><textarea id="c_review2_text"></textarea></div>
+        <div class="content-field"><label>Отзыв 3</label><textarea id="c_review3_text"></textarea></div>
+      </div>
+
+      <div class="content-section">
+        <div class="content-section-title">📜 Футер</div>
+        <div class="content-field"><label>Описание в футере</label><textarea id="c_footer_desc"></textarea></div>
+      </div>
+
+    </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="translations.js"></script>
 <script src="products.js"></script>
 <script>
   const ADMIN_PASSWORD = 'Instruments2024';
@@ -316,6 +434,7 @@
       document.getElementById('tokenSection').style.display = 'none';
     }
     renderProducts();
+    loadContentFields();
   }
 
   function markModified(catKey, idx) {
@@ -703,6 +822,127 @@
     }
     wrap.appendChild(img);
     container.appendChild(wrap);
+  }
+
+  // TABS
+  let activeTab = 'products';
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.admin-tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (i === 0 && tab === 'products') || (i === 1 && tab === 'content'));
+    });
+    document.getElementById('tab-products').classList.toggle('active', tab === 'products');
+    document.getElementById('tab-content').classList.toggle('active', tab === 'content');
+  }
+
+  function saveActive() {
+    if (activeTab === 'products') saveToGitHub();
+    else saveContentToGitHub();
+  }
+
+  // CONTENT FIELDS MAP: id → translation key
+  const CONTENT_FIELDS = [
+    ['c_hero_title1', 'hero_title1'],
+    ['c_hero_title2', 'hero_title2'],
+    ['c_hero_sub', 'hero_sub'],
+    ['c_hero_badge', 'hero_badge'],
+    ['c_contact_addr_title', 'contact_addr_title'],
+    ['c_contact_addr_sub', 'contact_addr_sub'],
+    ['c_about_p1', 'about_p1'],
+    ['c_about_p2', 'about_p2'],
+    ['c_adv1_title', 'adv1_title'], ['c_adv1_text', 'adv1_text'],
+    ['c_adv2_title', 'adv2_title'], ['c_adv2_text', 'adv2_text'],
+    ['c_adv3_title', 'adv3_title'], ['c_adv3_text', 'adv3_text'],
+    ['c_adv4_title', 'adv4_title'], ['c_adv4_text', 'adv4_text'],
+    ['c_adv5_title', 'adv5_title'], ['c_adv5_text', 'adv5_text'],
+    ['c_adv6_title', 'adv6_title'], ['c_adv6_text', 'adv6_text'],
+    ['c_review1_text', 'review1_text'],
+    ['c_review2_text', 'review2_text'],
+    ['c_review3_text', 'review3_text'],
+    ['c_footer_desc', 'footer_desc'],
+  ];
+
+  function loadContentFields() {
+    const ru = TRANSLATIONS.ru;
+    CONTENT_FIELDS.forEach(([elId, key]) => {
+      const el = document.getElementById(elId);
+      if (el && ru[key] !== undefined) el.value = ru[key];
+    });
+    // Phone fields from hardcoded values
+    document.getElementById('c_phone_display').value = '+7 707 051 4033';
+    document.getElementById('c_whatsapp_number').value = '77070514033';
+  }
+
+  async function saveContentToGitHub() {
+    const token = localStorage.getItem('ikz_gh_token');
+    if (!token) {
+      showToast('❌ Сначала добавь GitHub токен', 'error');
+      document.getElementById('tokenSection').style.display = 'block';
+      return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.classList.add('saving');
+
+    try {
+      const headers = {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github.v3+json',
+      };
+
+      // Update TRANSLATIONS.ru with new values
+      CONTENT_FIELDS.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el) TRANSLATIONS.ru[key] = el.value;
+      });
+
+      // Save translations.js
+      const transRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/translations.js?ref=${GITHUB_BRANCH}`, { headers });
+      if (!transRes.ok) throw new Error('Не удалось получить translations.js');
+      const transData = await transRes.json();
+      const newTrans = 'const TRANSLATIONS = ' + JSON.stringify(TRANSLATIONS, null, 2) + ';';
+      const encodedTrans = btoa(unescape(encodeURIComponent(newTrans)));
+
+      const putTrans = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/translations.js`, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Admin: update site content', content: encodedTrans, sha: transData.sha, branch: GITHUB_BRANCH }),
+      });
+      if (!putTrans.ok) throw new Error('Ошибка сохранения текстов');
+
+      // Save index.html with updated phone numbers if changed
+      const phoneDisplay = document.getElementById('c_phone_display').value.trim();
+      const whatsappNum = document.getElementById('c_whatsapp_number').value.trim();
+
+      if (phoneDisplay || whatsappNum) {
+        const idxRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/index.html?ref=${GITHUB_BRANCH}`, { headers });
+        if (idxRes.ok) {
+          const idxData = await idxRes.json();
+          let html = decodeURIComponent(escape(atob(idxData.content.replace(/\n/g, ''))));
+
+          // Replace phone display texts
+          html = html.replace(/\+7 707 051 4033/g, phoneDisplay);
+          // Replace whatsapp links
+          html = html.replace(/wa\.me\/\d+/g, `wa.me/${whatsappNum}`);
+          html = html.replace(/tel:\+\d+/g, `tel:+${whatsappNum}`);
+
+          const encodedHtml = btoa(unescape(encodeURIComponent(html)));
+          await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/index.html`, {
+            method: 'PUT',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: 'Admin: update phone numbers', content: encodedHtml, sha: idxData.sha, branch: GITHUB_BRANCH }),
+          });
+        }
+      }
+
+      showToast('✅ Контент сохранён! Сайт обновится через ~1 мин', 'success');
+    } catch (e) {
+      showToast('❌ ' + e.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('saving');
+    }
   }
 
   function showToast(msg, type = '') {
