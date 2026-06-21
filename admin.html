@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ панель — InstrumentsKZ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Almarai', sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; }
+
+    /* LOGIN */
+    #loginScreen {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; gap: 16px;
+    }
+    .login-box {
+      background: #111; border: 1px solid #222; border-radius: 20px;
+      padding: 40px; width: 100%; max-width: 380px; text-align: center;
+    }
+    .login-box h1 { font-size: 22px; margin-bottom: 8px; }
+    .login-box p { color: #666; font-size: 13px; margin-bottom: 28px; }
+    .login-box input {
+      width: 100%; background: #1a1a1a; border: 1px solid #333; border-radius: 10px;
+      padding: 14px 16px; color: #fff; font-size: 15px; font-family: inherit;
+      margin-bottom: 12px; outline: none;
+    }
+    .login-box input:focus { border-color: #d42b2b; }
+    .btn-red {
+      width: 100%; background: #d42b2b; color: #fff; border: none; border-radius: 10px;
+      padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-red:hover { background: #b52222; }
+    .login-error { color: #d42b2b; font-size: 13px; margin-top: 8px; display: none; }
+
+    /* ADMIN PANEL */
+    #adminPanel { display: none; }
+
+    .admin-header {
+      background: #111; border-bottom: 1px solid #1e1e1e;
+      padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .admin-logo { font-size: 18px; font-weight: 800; }
+    .admin-logo span { color: #d42b2b; }
+    .admin-header-right { display: flex; gap: 12px; align-items: center; }
+    .btn-sm {
+      background: #1a1a1a; border: 1px solid #333; color: #aaa;
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .btn-sm:hover { color: #fff; border-color: #555; }
+    .btn-save-all {
+      background: #d42b2b; color: #fff; border: none;
+      padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: background 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-save-all:hover { background: #b52222; }
+    .btn-save-all:disabled { background: #444; cursor: not-allowed; }
+
+    .admin-body { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+
+    /* TOKEN SETUP */
+    .token-section {
+      background: #111; border: 1px solid #2a2a2a; border-radius: 16px;
+      padding: 24px; margin-bottom: 28px;
+    }
+    .token-section h3 { font-size: 15px; margin-bottom: 6px; }
+    .token-section p { color: #666; font-size: 12px; margin-bottom: 14px; line-height: 1.6; }
+    .token-row { display: flex; gap: 10px; }
+    .token-row input {
+      flex: 1; background: #1a1a1a; border: 1px solid #333; border-radius: 8px;
+      padding: 10px 14px; color: #fff; font-size: 13px; font-family: inherit; outline: none;
+    }
+    .token-row input:focus { border-color: #d42b2b; }
+    .token-status { font-size: 12px; margin-top: 8px; }
+    .token-status.ok { color: #4CAF50; }
+    .token-status.err { color: #d42b2b; }
+
+    /* CATEGORY */
+    .cat-section { margin-bottom: 36px; }
+    .cat-title {
+      font-size: 13px; font-weight: 700; color: #d42b2b; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 1px solid #1e1e1e;
+    }
+    .cat-count { color: #444; font-weight: 400; margin-left: 8px; text-transform: none; letter-spacing: 0; }
+
+    /* PRODUCT CARD */
+    .product-card {
+      background: #111; border: 1px solid #1e1e1e; border-radius: 14px;
+      padding: 16px; margin-bottom: 10px; display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .product-card.modified { border-color: #d42b2b44; background: #1a0a0a; }
+    .product-thumb {
+      width: 72px; height: 72px; border-radius: 10px; object-fit: cover;
+      background: #1a1a1a; flex-shrink: 0;
+    }
+    .product-fields { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .field-row { display: flex; gap: 10px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .field-group label { font-size: 11px; color: #555; font-weight: 600; text-transform: uppercase; }
+    .field-group input {
+      background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px;
+      padding: 9px 12px; color: #fff; font-size: 13px; font-family: inherit; outline: none;
+      transition: border-color 0.2s;
+    }
+    .field-group input:focus { border-color: #d42b2b; }
+    .field-group.price-field { max-width: 160px; }
+    .product-id { font-size: 11px; color: #333; margin-top: 2px; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1e1e1e; color: #fff; padding: 14px 24px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; z-index: 999; transition: transform 0.3s ease;
+      border: 1px solid #333; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { border-color: #4CAF50; color: #4CAF50; }
+    .toast.error { border-color: #d42b2b; color: #d42b2b; }
+
+    /* SPINNER */
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .saving .spinner { display: block; }
+    .saving .save-text { display: none; }
+
+    @media (max-width: 600px) {
+      .field-row { flex-direction: column; }
+      .field-group.price-field { max-width: 100%; }
+      .admin-header { flex-wrap: wrap; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1>🔐 Вход</h1>
+    <p>Панель управления InstrumentsKZ</p>
+    <input type="password" id="passwordInput" placeholder="Введите пароль" onkeydown="if(event.key==='Enter')login()" />
+    <button class="btn-red" onclick="login()">Войти</button>
+    <div class="login-error" id="loginError">Неверный пароль</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <header class="admin-header">
+    <div class="admin-logo">INSTRUMENTS<span>KZ</span> &nbsp;Admin</div>
+    <div class="admin-header-right">
+      <button class="btn-sm" onclick="logout()">Выйти</button>
+      <button class="btn-save-all" id="saveBtn" onclick="saveToGitHub()">
+        <div class="spinner"></div>
+        <span class="save-text">💾 Сохранить на сайт</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+
+    <!-- GitHub Token -->
+    <div class="token-section" id="tokenSection">
+      <h3>⚙️ Настройка GitHub</h3>
+      <p>Вставь GitHub Personal Access Token — он нужен для сохранения изменений на сайт.<br>
+      Получить: github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token → выбери "repo" → Generate.</p>
+      <div class="token-row">
+        <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
+        <button class="btn-sm" onclick="saveToken()" style="white-space:nowrap">Сохранить токен</button>
+      </div>
+      <div class="token-status" id="tokenStatus"></div>
+    </div>
+
+    <!-- Products -->
+    <div id="productList"></div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+<script>
+  const ADMIN_PASSWORD = 'Instruments2024';
+  const GITHUB_OWNER = 'nigarasaliyeva';
+  const GITHUB_REPO = 'instrumentskz';
+  const GITHUB_FILE = 'products.js';
+  const GITHUB_BRANCH = 'main';
+
+  const CATEGORY_LABELS = {
+    drills: 'Дрели и перфораторы',
+    screwdrivers: 'Шуруповёрты',
+    grinders: 'Болгарки (УШМ)',
+    saws: 'Пилы и кусторезы',
+    wrenches: 'Гайковёрты',
+    sets: 'Наборы и комплекты',
+    accessories: 'Оснастка и аксессуары',
+    welding: 'Сварочное оборудование',
+  };
+
+  // Deep copy to track changes
+  let editedProducts = JSON.parse(JSON.stringify(PRODUCTS));
+
+  function login() {
+    const pw = document.getElementById('passwordInput').value;
+    if (pw === ADMIN_PASSWORD) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      initAdmin();
+    } else {
+      const err = document.getElementById('loginError');
+      err.style.display = 'block';
+      setTimeout(() => err.style.display = 'none', 2000);
+    }
+  }
+
+  function logout() {
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('passwordInput').value = '';
+  }
+
+  function saveToken() {
+    const t = document.getElementById('tokenInput').value.trim();
+    if (!t) return;
+    localStorage.setItem('ikz_gh_token', t);
+    document.getElementById('tokenInput').value = '';
+    showTokenStatus('✅ Токен сохранён', 'ok');
+  }
+
+  function showTokenStatus(msg, cls) {
+    const el = document.getElementById('tokenStatus');
+    el.textContent = msg;
+    el.className = 'token-status ' + cls;
+    setTimeout(() => el.textContent = '', 3000);
+  }
+
+  function initAdmin() {
+    const token = localStorage.getItem('ikz_gh_token');
+    if (token) {
+      document.getElementById('tokenSection').style.display = 'none';
+    }
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const container = document.getElementById('productList');
+    container.innerHTML = '';
+
+    Object.entries(editedProducts).forEach(([catKey, products]) => {
+      if (!products || products.length === 0) return;
+      const label = CATEGORY_LABELS[catKey] || catKey;
+
+      const section = document.createElement('div');
+      section.className = 'cat-section';
+      section.innerHTML = `<div class="cat-title">${label} <span class="cat-count">${products.length} товаров</span></div>`;
+
+      products.forEach((product, idx) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.id = `card-${catKey}-${idx}`;
+
+        card.innerHTML = `
+          <img class="product-thumb" src="${product.image || ''}" alt="" onerror="this.style.background='#222';this.src=''" />
+          <div class="product-fields">
+            <div class="field-row">
+              <div class="field-group">
+                <label>Название</label>
+                <input type="text" value="${escHtml(product.name || '')}"
+                  onchange="updateField('${catKey}', ${idx}, 'name', this.value)" />
+              </div>
+              <div class="field-group price-field">
+                <label>Цена</label>
+                <input type="text" value="${escHtml(product.price || '')}"
+                  onchange="updateField('${catKey}', ${idx}, 'price', this.value)" />
+              </div>
+            </div>
+            <div class="product-id">ID: ${product.id}</div>
+          </div>
+        `;
+        section.appendChild(card);
+      });
+
+      container.appendChild(section);
+    });
+  }
+
+  function escHtml(str) {
+    return String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+
+  function updateField(catKey, idx, field, value) {
+    editedProducts[catKey][idx][field] = value;
+    const card = document.getElementById(`card-${catKey}-${idx}`);
+    if (card) card.classList.add('modified');
+  }
+
+  async function saveToGitHub() {
+    const token = localStorage.getItem('ikz_gh_token');
+    if (!token) {
+      showToast('❌ Сначала добавь GitHub токен', 'error');
+      document.getElementById('tokenSection').style.display = 'block';
+      return;
+    }
+
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.classList.add('saving');
+
+    try {
+      // Get current file SHA
+      const headers = {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github.v3+json',
+      };
+
+      const getRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}?ref=${GITHUB_BRANCH}`, { headers });
+      if (!getRes.ok) throw new Error('Не удалось получить файл с GitHub. Проверь токен.');
+      const fileData = await getRes.json();
+      const sha = fileData.sha;
+
+      // Generate new products.js content
+      const newContent = generateProductsJS(editedProducts);
+      const encoded = btoa(unescape(encodeURIComponent(newContent)));
+
+      // Push update
+      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`, {
+        method: 'PUT',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: 'Admin panel: update products',
+          content: encoded,
+          sha: sha,
+          branch: GITHUB_BRANCH,
+        }),
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json();
+        throw new Error(err.message || 'Ошибка сохранения');
+      }
+
+      // Remove modified highlights
+      document.querySelectorAll('.product-card.modified').forEach(c => c.classList.remove('modified'));
+      showToast('✅ Сохранено! Сайт обновится через ~1 мин', 'success');
+
+    } catch (e) {
+      showToast('❌ ' + e.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove('saving');
+    }
+  }
+
+  function generateProductsJS(products) {
+    return 'const PRODUCTS = ' + JSON.stringify(products, null, 2) + ';';
+  }
+
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    setTimeout(() => t.className = 'toast', 4000);
+  }
+</script>
+</body>
+</html>
