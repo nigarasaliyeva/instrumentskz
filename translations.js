@@ -89,7 +89,7 @@ const TRANSLATIONS = {
     "contact_sub": "Свяжитесь с нами любым удобным способом — ответим быстро и поможем подобрать нужный инструмент.",
     "contact_phone": "Телефон",
     "contact_addr_title": "Рынок Ялян, Алматы",
-    "contact_addr_sub": "N ряд, бутик 47",
+    "contact_addr_sub": "Рынок Ялян Х7",
     "contact_form_title": "Оставить заявку",
     "contact_message": "Какой инструмент вас интересует?",
     "contact_form_btn": "Отправить заявку →",
